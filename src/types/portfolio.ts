@@ -47,10 +47,18 @@ export interface Project {
   liveUrl?: string;
 }
 
+export type TravelRegion =
+  | "Canada"
+  | "United States"
+  | "Mexico & Caribbean"
+  | "Asia";
+
 export interface Destination {
   id: string;
   name: string;
   country: string;
+  // Groups the place in the phone Travel Book.
+  region: TravelRegion;
   x: number;
   y: number;
   image?: string;

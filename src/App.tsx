@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { DesktopWindowId, WindowType } from "./types/portfolio";
 import { useIsMobile } from "./hooks/useIsMobile";
 import { useDesktopWindows } from "./hooks/useDesktopWindows";
@@ -12,6 +12,7 @@ import QuestWindow from "./components/windows/QuestWindow";
 import InventoryWindow from "./components/windows/InventoryWindow";
 import WorldMapWindow from "./components/windows/WorldMapWindow";
 import MailWindow from "./components/windows/MailWindow";
+import TravelBookWindow from "./components/windows/TravelBookWindow";
 
 function App() {
   const isMobile = useIsMobile();
@@ -19,17 +20,6 @@ function App() {
   // Mobile: a single window at a time, replaced (not stacked) on each HUD click.
   const [mobileActiveWindow, setMobileActiveWindow] =
     useState<WindowType>(null);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(max-width: 600px)");
-    const handleChange = (event: MediaQueryListEvent) => {
-      if (event.matches) {
-        setMobileActiveWindow((current) => (current === "map" ? null : current));
-      }
-    };
-    mediaQuery.addEventListener("change", handleChange);
-    return () => mediaQuery.removeEventListener("change", handleChange);
-  }, []);
 
   // Desktop: independently open/closed, positioned, and focusable windows.
   const desktopWindows = useDesktopWindows();
@@ -83,6 +73,9 @@ function App() {
           )}
           {mobileActiveWindow === "inventory" && (
             <InventoryWindow onClose={handleMobileClose} />
+          )}
+          {mobileActiveWindow === "map" && (
+            <TravelBookWindow onClose={handleMobileClose} />
           )}
           {mobileActiveWindow === "mail" && (
             <MailWindow onClose={handleMobileClose} />
