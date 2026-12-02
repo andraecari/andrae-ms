@@ -427,6 +427,9 @@
 /* Quest window */
 .quest-log-viewport {
   position: relative;
+  /* Tucks the list into the window body padding so the first row sits close to
+     the title bar while keeping the same row padding as every other row. */
+  margin-top: -0.75rem;
 }
 
 /* Fades rows out at the bottom edge of the list. Stops short of the right edge
@@ -445,7 +448,7 @@
 .quest-log-scroll {
   /* Shorter than the full list so it scrolls; also never taller than the screen
      leaves room for (overlay padding, title bar, flavor line, HUD). */
-  max-height: min(20.25rem, calc(100dvh - 16rem));
+  max-height: min(24rem, calc(100dvh - 16rem));
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
@@ -457,8 +460,10 @@
   margin: 0;
   /* Room for the fade, so the last row clears it when scrolled to the end. */
   padding: 0 0 1rem;
-  display: flex;
-  flex-direction: column;
+  /* Every row takes the height of the tallest one, so one- and two-line roles
+     line up evenly. */
+  display: grid;
+  grid-auto-rows: 1fr;
 }
 
 .quest-log__entry {
@@ -468,10 +473,6 @@
   gap: 0.75rem;
   padding: 0.95rem 0.15rem;
   border-bottom: 1px solid #a9a48c;
-}
-
-.quest-log__entry:first-child {
-  padding-top: 0.2rem;
 }
 
 .quest-log__entry:last-child {
