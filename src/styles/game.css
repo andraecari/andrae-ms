@@ -464,8 +464,9 @@
   }
 }
 
-@media (max-width: 600px) {
-  .hud-button--map {
-    display: none;
+/* Five buttons fill the narrowest phones (320px) exactly, so tighten the gap. */
+@media (max-width: 360px) {
+  .hud {
+    gap: 6px;
   }
 }

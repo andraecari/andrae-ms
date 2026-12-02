@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './styles/globals.css'
 import './styles/game.css'
 import './styles/windows.css'
+import './styles/travel-book.css'
 import App from './App.tsx'
 
 createRoot(document.getElementById('root')!).render(
