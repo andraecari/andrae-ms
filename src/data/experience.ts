@@ -28,7 +28,7 @@ export const experience: QuestEntry[] = [
     id: "thescore-qa",
     status: "completed",
     title: "theScore",
-    role: "QA Analyst Intern",
+    role: "QA Analyst Intern - Wagering & Retail",
     period: "2023",
   },
   {
