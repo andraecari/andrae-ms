@@ -428,7 +428,7 @@
 .quest-log-scroll {
   /* Shorter than the full list so it scrolls; also never taller than the screen
      leaves room for (overlay padding, title bar, HUD). */
-  max-height: min(19rem, calc(100dvh - 13rem));
+  max-height: min(23rem, calc(100dvh - 13rem));
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
