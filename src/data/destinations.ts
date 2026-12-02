@@ -68,6 +68,7 @@ export const destinations: Destination[] = [
     x: 20.5,
     y: 53,
     image: cancunImage,
+    description: "Finally used my boating license (larping)! I'll be back! (I have no choice)"
   },
   {
     id: "punta-cana",
