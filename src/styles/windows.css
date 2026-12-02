@@ -336,6 +336,8 @@
   /* Fixed to the taller Stats view so switching tabs never resizes the window. */
   height: 14rem;
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #5b7a9d transparent;
 }
 
 .stat-list__label {
@@ -425,6 +427,82 @@
 }
 
 /* Quest window */
+.quest-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: -0.2rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid #a9a48c;
+}
+
+/* Bobbing "!" like an NPC with a quest to give. */
+.quest-header__marker {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  font-family: var(--font-game);
+  font-size: 1.7rem;
+  line-height: 1;
+  color: #ffd500;
+  background: radial-gradient(circle at 40% 35%, #5b7a9d 0%, #3c5a78 70%);
+  border: 2px solid #202b38;
+  border-radius: 50%;
+  text-shadow:
+    1px 0 0 #202b38,
+    -1px 0 0 #202b38,
+    0 1px 0 #202b38,
+    0 -1px 0 #202b38,
+    0 2px 0 #b88a00;
+  animation: quest-marker-bob 1.1s ease-in-out infinite;
+}
+
+@keyframes quest-marker-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quest-header__marker {
+    animation: none;
+  }
+}
+
+.quest-header__title {
+  flex: 1;
+  margin: 0;
+  font-family: var(--font-game);
+  font-size: 1.9rem;
+  font-weight: 400;
+  line-height: 1;
+  color: #202b33;
+  text-shadow: 0 2px 0 rgba(42, 55, 64, 0.15);
+}
+
+.quest-header__badge {
+  flex-shrink: 0;
+  padding: 0.15rem 0.6rem 0.2rem;
+  font-family: var(--font-game);
+  font-size: 1.05rem;
+  color: #fdf6e3;
+  background: linear-gradient(180deg, #42dc35 0%, #16a522 100%);
+  border: 2px solid #202b38;
+  border-radius: 999px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 2px 0 rgba(0, 0, 0, 0.25);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* Starts right at the header divider, so the scrollbar begins there too; the
+   first row's own padding gives it the same spacing as every other row. */
 .quest-log-viewport {
   position: relative;
 }
@@ -444,8 +522,8 @@
 
 .quest-log-scroll {
   /* Shorter than the full list so it scrolls; also never taller than the screen
-     leaves room for (overlay padding, title bar, flavor line, HUD). */
-  max-height: min(20.25rem, calc(100dvh - 16rem));
+     leaves room for (overlay padding, title bar, header, flavor line, HUD). */
+  max-height: min(24rem, calc(100dvh - 19rem));
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
@@ -457,8 +535,10 @@
   margin: 0;
   /* Room for the fade, so the last row clears it when scrolled to the end. */
   padding: 0 0 1rem;
-  display: flex;
-  flex-direction: column;
+  /* Every row takes the height of the tallest one, so one- and two-line roles
+     line up evenly. */
+  display: grid;
+  grid-auto-rows: 1fr;
 }
 
 .quest-log__entry {
@@ -468,10 +548,6 @@
   gap: 0.75rem;
   padding: 0.95rem 0.15rem;
   border-bottom: 1px solid #a9a48c;
-}
-
-.quest-log__entry:first-child {
-  padding-top: 0.2rem;
 }
 
 .quest-log__entry:last-child {
@@ -519,6 +595,8 @@
   place-items: center;
   width: 38px;
   height: 38px;
+  /* Breathing room between the icon and the list's scrollbar. */
+  margin-right: 0.5rem;
   padding: 4px;
   background: #e2ddc9;
   border: 1px solid #a9a48c;
@@ -629,31 +707,36 @@
 }
 
 .inventory-panel::-webkit-scrollbar,
-.quest-log-scroll::-webkit-scrollbar {
+.quest-log-scroll::-webkit-scrollbar,
+.character-tabpanel::-webkit-scrollbar {
   width: 8px;
 }
 
 .inventory-panel::-webkit-scrollbar-track,
-.quest-log-scroll::-webkit-scrollbar-track {
+.quest-log-scroll::-webkit-scrollbar-track,
+.character-tabpanel::-webkit-scrollbar-track {
   background: transparent;
 }
 
 .inventory-panel::-webkit-scrollbar-button,
-.quest-log-scroll::-webkit-scrollbar-button {
+.quest-log-scroll::-webkit-scrollbar-button,
+.character-tabpanel::-webkit-scrollbar-button {
   display: none;
   width: 0;
   height: 0;
 }
 
 .inventory-panel::-webkit-scrollbar-thumb,
-.quest-log-scroll::-webkit-scrollbar-thumb {
+.quest-log-scroll::-webkit-scrollbar-thumb,
+.character-tabpanel::-webkit-scrollbar-thumb {
   background: #5b7a9d;
   border-radius: 999px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
 .inventory-panel::-webkit-scrollbar-thumb:hover,
-.quest-log-scroll::-webkit-scrollbar-thumb:hover {
+.quest-log-scroll::-webkit-scrollbar-thumb:hover,
+.character-tabpanel::-webkit-scrollbar-thumb:hover {
   background: #3c5a78;
 }
 
