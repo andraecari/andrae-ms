@@ -1,18 +1,18 @@
 import type { Destination } from "../types/portfolio";
 
-import torontoImage from "../assets/destinations/toronto.jpg";
-import montrealImage from "../assets/destinations/montreal.gif";
-import calgaryImage from "../assets/destinations/banff.jpg";
-import nycImage from "../assets/destinations/nyc.jpg";
-import caboImage from "../assets/destinations/cabo.jpg";
-import puntaCanaImage from "../assets/destinations/dr.jpg";
-import boracayImage from "../assets/destinations/boracay.gif";
-import taipeiImage from "../assets/destinations/taiwan.gif";
-import japanImage from "../assets/destinations/japan.jpg";
-import seoulImage from "../assets/destinations/korea.png";
-import baliImage from "../assets/destinations/bali.jpg";
-import sfImage from "../assets/destinations/sf.gif";
-import vegasImage from "../assets/destinations/vegas.png";
+import torontoImage from "../assets/destinations/toronto.webp";
+import montrealImage from "../assets/destinations/montreal.webp";
+import calgaryImage from "../assets/destinations/banff.webp";
+import nycImage from "../assets/destinations/nyc.webp";
+import caboImage from "../assets/destinations/cabo.webp";
+import puntaCanaImage from "../assets/destinations/dr.webp";
+import boracayImage from "../assets/destinations/boracay.webp";
+import taipeiImage from "../assets/destinations/taiwan.webp";
+import japanImage from "../assets/destinations/japan.webp";
+import seoulImage from "../assets/destinations/korea.webp";
+import baliImage from "../assets/destinations/bali.webp";
+import sfImage from "../assets/destinations/sf.webp";
+import vegasImage from "../assets/destinations/vegas.webp";
 
 export const destinations: Destination[] = [
   {

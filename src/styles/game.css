@@ -32,22 +32,11 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  display: none;
   image-rendering: pixelated;
-}
-
-.world-frame__image--desktop {
-  display: block;
 }
 
 /* Tablet landscape (iPad and similar touch devices wider than phones). */
 @media (min-width: 769px) and (max-width: 1180px) and (orientation: landscape) {
-  .world-frame__image--desktop {
-    display: none;
-  }
-  .world-frame__image--tablet-landscape {
-    display: block;
-  }
   .game-world {
     --ground-y: 19%;
   }
@@ -55,12 +44,6 @@
 
 /* Tablet portrait. */
 @media (min-width: 769px) and (max-width: 1180px) and (orientation: portrait) {
-  .world-frame__image--desktop {
-    display: none;
-  }
-  .world-frame__image--tablet-portrait {
-    display: block;
-  }
   .world-frame {
     --world-ratio: 0.75;
   }
@@ -70,12 +53,6 @@
 }
 
 @media (max-width: 768px) {
-  .world-frame__image--desktop {
-    display: none;
-  }
-  .world-frame__image--mobile {
-    display: block;
-  }
   .world-frame {
     --world-ratio: 0.5625;
   }

@@ -1,10 +1,10 @@
 import { experience } from "../../data/experience";
 import GameWindow from "./GameWindow";
 import type { WindowDesktopProps } from "./GameWindow";
-import questsIcon from "../../assets/hud/quests.png";
-import questCompletedIcon from "../../assets/quests/quest-completed.png";
-import questInProgressIcon from "../../assets/quests/quest-in-progress.png";
-import questNewsIcon from "../../assets/quests/quest-news.png";
+import questsIcon from "../../assets/hud/quests.webp";
+import questCompletedIcon from "../../assets/quests/quest-completed.webp";
+import questInProgressIcon from "../../assets/quests/quest-in-progress.webp";
+import questNewsIcon from "../../assets/quests/quest-news.webp";
 
 interface QuestWindowProps {
   onClose: () => void;

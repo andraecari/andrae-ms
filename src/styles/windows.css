@@ -852,7 +852,7 @@
 }
 
 /* World map window */
-/* Canvas keeps the native world-map.png aspect ratio at every size so
+/* Canvas keeps the native world-map.webp aspect ratio at every size so
    marker percentage coordinates always map to the same visual position. */
 .world-map {
   position: relative;
