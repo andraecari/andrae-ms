@@ -1,9 +1,9 @@
 import GameWindow from "./GameWindow";
 import type { WindowDesktopProps } from "./GameWindow";
-import mailIcon from "../../assets/hud/mail.png";
-import linkedinIcon from "../../assets/mail/linkedin.png";
-import githubIcon from "../../assets/mail/github.png";
-import emailIcon from "../../assets/mail/email.png";
+import mailIcon from "../../assets/hud/mail.webp";
+import linkedinIcon from "../../assets/mail/linkedin.webp";
+import githubIcon from "../../assets/mail/github.webp";
+import emailIcon from "../../assets/mail/email.webp";
 
 interface MailWindowProps {
   onClose: () => void;

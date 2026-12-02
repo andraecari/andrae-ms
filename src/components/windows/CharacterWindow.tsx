@@ -3,8 +3,8 @@ import type { KeyboardEvent } from "react";
 import type { CharacterStat } from "../../types/portfolio";
 import GameWindow from "./GameWindow";
 import type { WindowDesktopProps } from "./GameWindow";
-import characterIcon from "../../assets/hud/character.png";
-import andraeIdle from "../../assets/characters/andrae-idle.png";
+import characterIcon from "../../assets/hud/character.webp";
+import andraeIdle from "../../assets/characters/andrae-idle.webp";
 import { playSound } from "../../utils/sound";
 
 interface CharacterWindowProps {

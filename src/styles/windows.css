@@ -425,10 +425,38 @@
 }
 
 /* Quest window */
+.quest-log-viewport {
+  position: relative;
+}
+
+/* Fades rows out at the bottom edge of the list. Stops short of the right edge
+   so the scrollbar stays fully visible. */
+.quest-log-viewport::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 10px;
+  bottom: 0;
+  height: 1.75rem;
+  background: linear-gradient(to bottom, rgba(236, 233, 223, 0), #ece9df);
+  pointer-events: none;
+}
+
+.quest-log-scroll {
+  /* Shorter than the full list so it scrolls; also never taller than the screen
+     leaves room for (overlay padding, title bar, flavor line, HUD). */
+  max-height: min(20.25rem, calc(100dvh - 16rem));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #5b7a9d transparent;
+}
+
 .quest-log {
   list-style: none;
   margin: 0;
-  padding: 0;
+  /* Room for the fade, so the last row clears it when scrolled to the end. */
+  padding: 0 0 1rem;
   display: flex;
   flex-direction: column;
 }
@@ -440,6 +468,10 @@
   gap: 0.75rem;
   padding: 0.95rem 0.15rem;
   border-bottom: 1px solid #a9a48c;
+}
+
+.quest-log__entry:first-child {
+  padding-top: 0.2rem;
 }
 
 .quest-log__entry:last-child {
@@ -516,7 +548,7 @@
 }
 
 .quest-log__flavor {
-  margin: 0.75rem 0 0;
+  margin: 0.5rem 0 0;
   padding: 0.5rem 0.75rem;
   background: #f0ede0;
   border: 1px solid #a9a48c;
@@ -596,27 +628,32 @@
   scrollbar-color: #5b7a9d transparent;
 }
 
-.inventory-panel::-webkit-scrollbar {
+.inventory-panel::-webkit-scrollbar,
+.quest-log-scroll::-webkit-scrollbar {
   width: 8px;
 }
 
-.inventory-panel::-webkit-scrollbar-track {
+.inventory-panel::-webkit-scrollbar-track,
+.quest-log-scroll::-webkit-scrollbar-track {
   background: transparent;
 }
 
-.inventory-panel::-webkit-scrollbar-button {
+.inventory-panel::-webkit-scrollbar-button,
+.quest-log-scroll::-webkit-scrollbar-button {
   display: none;
   width: 0;
   height: 0;
 }
 
-.inventory-panel::-webkit-scrollbar-thumb {
+.inventory-panel::-webkit-scrollbar-thumb,
+.quest-log-scroll::-webkit-scrollbar-thumb {
   background: #5b7a9d;
   border-radius: 999px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
-.inventory-panel::-webkit-scrollbar-thumb:hover {
+.inventory-panel::-webkit-scrollbar-thumb:hover,
+.quest-log-scroll::-webkit-scrollbar-thumb:hover {
   background: #3c5a78;
 }
 
@@ -852,7 +889,7 @@
 }
 
 /* World map window */
-/* Canvas keeps the native world-map.png aspect ratio at every size so
+/* Canvas keeps the native world-map.webp aspect ratio at every size so
    marker percentage coordinates always map to the same visual position. */
 .world-map {
   position: relative;

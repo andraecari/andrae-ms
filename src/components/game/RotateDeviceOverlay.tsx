@@ -1,4 +1,4 @@
-import rotatePhoneIcon from "../../assets/ui/rotate-phone.png";
+import rotatePhoneIcon from "../../assets/ui/rotate-phone.webp";
 
 // Pure-CSS media query drives visibility, so this stays in sync with orientation changes automatically.
 export default function RotateDeviceOverlay() {

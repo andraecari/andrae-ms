@@ -6,10 +6,10 @@ import GameWindow from "./GameWindow";
 import type { WindowDesktopProps } from "./GameWindow";
 import DestinationWindow from "./DestinationWindow";
 
-import worldMapIcon from "../../assets/hud/world-map.png";
-import worldMapImage from "../../assets/world-map/world-map.png";
-import mapMarker from "../../assets/world-map/map-marker.png";
-import mapMarkerSelected from "../../assets/world-map/map-marker-selected.png";
+import worldMapIcon from "../../assets/hud/world-map.webp";
+import worldMapImage from "../../assets/world-map/world-map.webp";
+import mapMarker from "../../assets/world-map/map-marker.webp";
+import mapMarkerSelected from "../../assets/world-map/map-marker-selected.webp";
 
 import { playSound } from "../../utils/sound";
 

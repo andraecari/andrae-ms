@@ -5,26 +5,41 @@
   display: flex;
   flex-direction: column;
   background: #08213a;
-  /* Shared ground line: how far up from the world container's bottom edge the
-     grass/platform sits. Andrae and Nuri both anchor to this so they stay on
-     the same line across breakpoints; only the value changes per background. */
-  --ground-y: 17%;
+  /* cqw/cqh below measure this element, which matches the visible app area
+     (100dvh), unlike vw/vh on mobile browsers with toolbars. */
+  container-type: size;
+  /* Shared ground line: how far up from the bottom of the background art the
+     grass sits, as a fraction of the art's height. Andrae and Nuri both stand on
+     it; only the value changes per background. */
+  --ground: 0.17;
+  /* The ground must stay at least this far above the screen's bottom edge: the
+     HUD's offset and height, plus breathing room so the characters clear it. */
+  --hud-clearance: calc(0.9rem + env(safe-area-inset-bottom) + 56px + 2rem);
 }
 
 .world-frame {
   /* Scales/crops as one unit so the background art and the characters inside it
-     (positioned by percentage) always stay pinned to the same spot, no matter the
-     viewport's aspect ratio. Sized via the classic cover formula: width grows to
-     whichever of "viewport width" or "viewport height * ratio" is larger, then
-     height follows from the ratio, so the frame always fully covers the viewport. */
+     (positioned by percentage) always stay pinned to the same spot. Sized like
+     object-fit: cover, so it always fills the screen, and also tall enough that
+     the ground can sit above the HUD on very short screens. */
   --world-ratio: 1.7778; /* desktop / tablet landscape art, ~16:9 */
-  --world-w: max(100vw, calc(100vh * var(--world-ratio)));
+  --world-w: max(
+    100cqw,
+    calc(100cqh * var(--world-ratio)),
+    calc(var(--hud-clearance) / var(--ground) * var(--world-ratio))
+  );
+  --world-h: calc(var(--world-w) / var(--world-ratio));
   position: absolute;
-  top: 50%;
   left: 50%;
   width: var(--world-w);
-  height: calc(var(--world-w) / var(--world-ratio));
-  transform: translate(-50%, -50%);
+  height: var(--world-h);
+  /* Centered vertically, unless that would push the ground behind the HUD (wide
+     or short screens). Then it shifts up just enough, cropping sky instead. */
+  bottom: max(
+    calc((100cqh - var(--world-h)) / 2),
+    calc(var(--hud-clearance) - var(--ground) * var(--world-h))
+  );
+  transform: translateX(-50%);
 }
 
 .world-frame__image {
@@ -32,62 +47,39 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  display: none;
   image-rendering: pixelated;
-}
-
-.world-frame__image--desktop {
-  display: block;
 }
 
 /* Tablet landscape (iPad and similar touch devices wider than phones). */
 @media (min-width: 769px) and (max-width: 1180px) and (orientation: landscape) {
-  .world-frame__image--desktop {
-    display: none;
-  }
-  .world-frame__image--tablet-landscape {
-    display: block;
-  }
   .game-world {
-    --ground-y: 19%;
+    --ground: 0.19;
   }
 }
 
 /* Tablet portrait. */
 @media (min-width: 769px) and (max-width: 1180px) and (orientation: portrait) {
-  .world-frame__image--desktop {
-    display: none;
-  }
-  .world-frame__image--tablet-portrait {
-    display: block;
-  }
   .world-frame {
     --world-ratio: 0.75;
   }
   .game-world {
-    --ground-y: 13%;
+    --ground: 0.13;
   }
 }
 
 @media (max-width: 768px) {
-  .world-frame__image--desktop {
-    display: none;
-  }
-  .world-frame__image--mobile {
-    display: block;
-  }
   .world-frame {
     --world-ratio: 0.5625;
   }
   .game-world {
-    --ground-y: 14%;
+    --ground: 0.14;
   }
 }
 
 .world-stage {
   position: absolute;
   left: 50%;
-  bottom: var(--ground-y);
+  bottom: calc(var(--ground) * 100%);
   transform: translateX(-50%);
   display: flex;
   align-items: flex-end;

@@ -1,5 +1,5 @@
 import type { Project } from "../../types/portfolio";
-import githubIcon from "../../assets/inventory/github.png";
+import githubIcon from "../../assets/inventory/github.webp";
 
 interface ProjectDetailProps {
   project: Project;

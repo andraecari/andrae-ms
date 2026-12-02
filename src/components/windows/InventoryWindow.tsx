@@ -4,9 +4,9 @@ import { skillCategories } from "../../data/skills";
 import GameWindow from "./GameWindow";
 import type { WindowDesktopProps } from "./GameWindow";
 import ProjectDetail from "./ProjectDetail";
-import inventoryIcon from "../../assets/hud/inventory.png";
-import skillsCategoryIcon from "../../assets/inventory/inventory-skills.png";
-import projectsCategoryIcon from "../../assets/inventory/inventory-projects.png";
+import inventoryIcon from "../../assets/hud/inventory.webp";
+import skillsCategoryIcon from "../../assets/inventory/inventory-skills.webp";
+import projectsCategoryIcon from "../../assets/inventory/inventory-projects.webp";
 import { playSound } from "../../utils/sound";
 
 interface InventoryWindowProps {

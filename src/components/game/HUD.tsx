@@ -1,10 +1,10 @@
 import type { WindowType } from "../../types/portfolio";
 import HudButton from "./HudButton";
-import characterIcon from "../../assets/hud/character.png";
-import questsIcon from "../../assets/hud/quests.png";
-import inventoryIcon from "../../assets/hud/inventory.png";
-import worldMapIcon from "../../assets/hud/world-map.png";
-import mailIcon from "../../assets/hud/mail.png";
+import characterIcon from "../../assets/hud/character.webp";
+import questsIcon from "../../assets/hud/quests.webp";
+import inventoryIcon from "../../assets/hud/inventory.webp";
+import worldMapIcon from "../../assets/hud/world-map.webp";
+import mailIcon from "../../assets/hud/mail.webp";
 
 interface HudProps {
   activeWindow: WindowType;

@@ -103,6 +103,10 @@ export default function PlayerCharacter() {
     const handleKeyUp = (event: KeyboardEvent) => {
       if (isTypingTarget(event.target)) return;
 
+      // Buttons fire their click when Space is released, so a jump that ends while
+      // a HUD button is focused or held down would "click" it a second time.
+      if (event.code === "Space") event.preventDefault();
+
       const key = event.key.toLowerCase();
 
       if (key === "a" || key === "arrowleft") {
