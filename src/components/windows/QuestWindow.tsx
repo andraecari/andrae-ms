@@ -12,6 +12,8 @@ interface QuestWindowProps {
 }
 
 export default function QuestWindow({ onClose, desktop }: QuestWindowProps) {
+  const cleared = experience.filter((e) => e.status === "completed").length;
+
   return (
     <GameWindow
       title="Quests"
@@ -20,6 +22,14 @@ export default function QuestWindow({ onClose, desktop }: QuestWindowProps) {
       titleId="quests-window-title"
       desktop={desktop}
     >
+      <div className="quest-header">
+        <span className="quest-header__marker" aria-hidden="true">
+          !
+        </span>
+        <h3 className="quest-header__title">Quest Log</h3>
+        <span className="quest-header__badge">{cleared} cleared</span>
+      </div>
+
       {/* The list scrolls inside a fixed-height area above the flavor line, and
           rows fade out at the bottom edge as they scroll toward it. */}
       <div className="quest-log-viewport">
