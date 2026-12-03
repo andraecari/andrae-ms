@@ -176,6 +176,9 @@ const PATHS = NODES.filter((n) => n.parent).map((n) => {
   return `M${cx(p) + TILE / 2} ${cy(p)} H${midX} V${cy(n)} H${cx(n) - TILE / 2}`;
 });
 
+const transformOf = (v: { x: number; y: number; s: number }) =>
+  `translate3d(${v.x}px, ${v.y}px, 0) scale(${v.s})`;
+
 interface View {
   x: number;
   y: number;
@@ -194,6 +197,19 @@ export default function AdvancementTree({ startScale = 0.85, onExpand }: Advance
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [view, setView] = useState<View>({ x: 0, y: 0, s: 1 });
   const [dragging, setDragging] = useState(false);
+  // While a finger or mouse is dragging, the board moves straight on the page
+  // (no React render per move), once per frame. React takes over on release.
+  const canvasRef = useRef<HTMLDivElement | null>(null);
+  const liveView = useRef<View | null>(null);
+  const frame = useRef(0);
+  const paintLive = () => {
+    if (frame.current) return;
+    frame.current = requestAnimationFrame(() => {
+      frame.current = 0;
+      const v = liveView.current;
+      if (v && canvasRef.current) canvasRef.current.style.transform = transformOf(v);
+    });
+  };
   const [hovered, setHovered] = useState<string | null>(null);
   const [pinned, setPinned] = useState<string | null>(null);
 
@@ -239,6 +255,14 @@ export default function AdvancementTree({ startScale = 0.85, onExpand }: Advance
     },
     [bounds],
   );
+
+  // After a drag, put React's position back on the board so it springs from
+  // wherever the drag left it.
+  useLayoutEffect(() => {
+    if (!dragging && canvasRef.current) canvasRef.current.style.transform = transformOf(view);
+  }, [dragging, view]);
+
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
 
   // Measure the viewport and start with the root in view.
   useLayoutEffect(() => {
@@ -304,7 +328,7 @@ export default function AdvancementTree({ startScale = 0.85, onExpand }: Advance
     const pts = [...pointers.current.values()];
     const mid = pts.reduce((a, p) => ({ x: a.x + p.x / pts.length, y: a.y + p.y / pts.length }), { x: 0, y: 0 });
     const dist = pts.length > 1 ? Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) : 0;
-    gesture.current = { start: view, x: mid.x, y: mid.y, dist, moved: gesture.current?.moved ?? false };
+    gesture.current = { start: liveView.current ?? view, x: mid.x, y: mid.y, dist, moved: gesture.current?.moved ?? false };
   };
 
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
@@ -346,7 +370,8 @@ export default function AdvancementTree({ startScale = 0.85, onExpand }: Advance
       x = g.x - (g.x - x) * k;
       y = g.y - (g.y - y) * k;
     }
-    setView(rubber({ s, x: x + dx, y: y + dy }));
+    liveView.current = rubber({ s, x: x + dx, y: y + dy });
+    paintLive();
   };
 
   // Ends a pointer's part in the gesture. `inside` is false when the button
@@ -363,8 +388,10 @@ export default function AdvancementTree({ startScale = 0.85, onExpand }: Advance
     if (moved) {
       // Let the click that follows a drag pass without toggling anything.
       suppressClick.current = inside;
+      const last = liveView.current;
+      liveView.current = null;
       setDragging(false);
-      setView((v) => clamp(v));
+      setView((v) => clamp(last ?? v));
     }
   };
   const endPointer = (e: ReactPointerEvent<HTMLDivElement>) => finishPointer(e.pointerId, true);
@@ -488,11 +515,12 @@ export default function AdvancementTree({ startScale = 0.85, onExpand }: Advance
       }}
     >
       <div
+        ref={canvasRef}
         className="adv-board__canvas"
         style={{
           width: WIDTH,
           height: HEIGHT,
-          transform: `translate(${view.x}px, ${view.y}px) scale(${view.s})`,
+          transform: transformOf(view),
         }}
       >
         <svg className="adv-board__lines" width={WIDTH} height={HEIGHT} aria-hidden="true">
@@ -537,7 +565,7 @@ export default function AdvancementTree({ startScale = 0.85, onExpand }: Advance
         ))}
       </div>
 
-      {tip && anchor && (
+      {tip && anchor && !dragging && (
           <div ref={tipRef} className="item-tooltip adv-tooltip" role="tooltip">
             <span className="item-tooltip__name">{tip.title}</span>
             <span className="item-tooltip__grade item-tooltip__grade--unique">{tip.meta}</span>
