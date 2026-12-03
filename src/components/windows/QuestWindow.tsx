@@ -42,16 +42,23 @@ export default function QuestWindow({ onClose, desktop }: QuestWindowProps) {
           <ul className="quest-log">
             {experience.map((entry) => (
               <li key={entry.id} className="quest-log__entry">
-                <img
-                  className="quest-log__icon"
-                  src={
-                    entry.status === "completed"
-                      ? questCompletedIcon
-                      : questInProgressIcon
-                  }
-                  alt=""
-                  aria-hidden="true"
-                />
+                <span className="quest-log__icon-wrap" aria-hidden="true">
+                  <img
+                    className="quest-log__icon"
+                    src={
+                      entry.status === "completed"
+                        ? questCompletedIcon
+                        : questInProgressIcon
+                    }
+                    alt=""
+                  />
+                  {entry.status === "in-progress" && (
+                    <>
+                      <span className="quest-log__sparkle" />
+                      <span className="quest-log__sparkle quest-log__sparkle--late" />
+                    </>
+                  )}
+                </span>
                 <span className="quest-log__year">{entry.period}</span>
                 <span className="quest-log__details">
                   <span className="quest-log__title">{entry.title}</span>
