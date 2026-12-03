@@ -1,5 +1,5 @@
-import { Fragment, useLayoutEffect, useRef, useState } from "react";
-import type { FocusEvent, MouseEvent } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
+import type { FocusEvent, MouseEvent, PointerEvent as ReactPointerEvent } from "react";
 import { projects } from "../../data/projects";
 import { skillCategories } from "../../data/skills";
 import type { Skill } from "../../data/skills";
@@ -66,7 +66,7 @@ export default function InventoryWindow({ onClose, desktop }: InventoryWindowPro
   // The tooltip lives outside the scrolling bag so its edge never cuts it off.
   // It opens below the item, or above it when there's no room underneath.
   const showTooltip = (
-    event: MouseEvent<HTMLElement> | FocusEvent<HTMLElement>,
+    event: MouseEvent<HTMLElement> | FocusEvent<HTMLElement> | ReactPointerEvent<HTMLElement>,
     skill: Skill,
     group: string,
   ) => {
@@ -84,6 +84,27 @@ export default function InventoryWindow({ onClose, desktop }: InventoryWindowPro
     });
   };
   const hideTooltip = () => setTooltip(null);
+
+  // With a mouse, items light up and show their tooltip on hover. On touch, a
+  // tap selects an item (highlight and tooltip) and a second tap, a scroll or
+  // a tap anywhere else lets it go, so scrolling never lights anything up.
+  const [selected, setSelected] = useState<string | null>(null);
+  const lastPointer = useRef("mouse");
+  const clearSelection = () => {
+    setSelected(null);
+    hideTooltip();
+  };
+  useEffect(() => {
+    const onDown = (e: PointerEvent) => {
+      lastPointer.current = e.pointerType;
+      if (e.pointerType === "mouse") return;
+      if (e.target instanceof Element && e.target.closest(".skill-item")) return;
+      setSelected(null);
+      setTooltip(null);
+    };
+    window.addEventListener("pointerdown", onDown, true);
+    return () => window.removeEventListener("pointerdown", onDown, true);
+  }, []);
 
   // Near the window's sides, slide the tooltip in just far enough to stay
   // inside, using its real width so short ones sit as close as long ones.
@@ -125,6 +146,7 @@ export default function InventoryWindow({ onClose, desktop }: InventoryWindowPro
               onClick={() => {
                 playSound("openMenu");
                 setActiveCategory(category.id);
+                clearSelection();
               }}
             >
               <img
@@ -143,7 +165,7 @@ export default function InventoryWindow({ onClose, desktop }: InventoryWindowPro
             <div
               id="inventory-panel-skills"
               className="inventory-panel inventory-bag"
-              onScroll={hideTooltip}
+              onScroll={clearSelection}
             >
               <ul className="inventory-bag__grid">
                 {skillCategories.map((group) => (
@@ -160,12 +182,34 @@ export default function InventoryWindow({ onClose, desktop }: InventoryWindowPro
                     {group.skills.map((skill) => (
                       <li
                         key={skill.name}
-                        className="skill-item"
+                        className={`skill-item${
+                          selected === skill.name ? " skill-item--selected" : ""
+                        }`}
                         tabIndex={0}
-                        onMouseEnter={(e) => showTooltip(e, skill, group.category)}
-                        onFocus={(e) => showTooltip(e, skill, group.category)}
-                        onMouseLeave={hideTooltip}
-                        onBlur={hideTooltip}
+                        onPointerEnter={(e) => {
+                          if (e.pointerType === "mouse") showTooltip(e, skill, group.category);
+                        }}
+                        onPointerLeave={(e) => {
+                          if (e.pointerType === "mouse") hideTooltip();
+                        }}
+                        onFocus={(e) => {
+                          // Keyboard focus only; taps are handled on click.
+                          if (e.currentTarget.matches(":focus-visible")) {
+                            showTooltip(e, skill, group.category);
+                          }
+                        }}
+                        onBlur={() => {
+                          if (lastPointer.current === "mouse") hideTooltip();
+                        }}
+                        onClick={(e) => {
+                          if (lastPointer.current === "mouse") return;
+                          if (selected === skill.name) {
+                            clearSelection();
+                          } else {
+                            setSelected(skill.name);
+                            showTooltip(e, skill, group.category);
+                          }
+                        }}
                       >
                         <span className="skill-item__slot">
                           <img

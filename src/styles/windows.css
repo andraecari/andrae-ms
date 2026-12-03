@@ -1030,8 +1030,16 @@
     inset 0 2px 3px rgba(0, 0, 0, 0.15);
 }
 
-.skill-item:hover .skill-item__slot,
-.skill-item:focus-visible .skill-item__slot {
+/* Hover lights an item only with a real mouse; on touch a tap selects it. */
+@media (hover: hover) and (pointer: fine) {
+  .skill-item:hover .skill-item__slot {
+    background: #fff7d1;
+    border-color: #ffb300;
+  }
+}
+
+.skill-item:focus-visible .skill-item__slot,
+.skill-item--selected .skill-item__slot {
   background: #fff7d1;
   border-color: #ffb300;
 }
