@@ -187,7 +187,7 @@ export default function InventoryWindow({ onClose, desktop }: InventoryWindowPro
 
             <div className="inventory-footer">
               <Badge tone="navy" icon={inventoryIcon}>
-                {skillCount} / {totalSlots} slots
+                {skillCount} / {totalSlots}
               </Badge>
             </div>
           </>
