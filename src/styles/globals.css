@@ -18,11 +18,9 @@ body,
 }
 
 /* What iPhones show around the game, by the Dynamic Island and behind the
-   address bar: the scene's own sky at the top and water at the bottom, so it
-   looks like the picture keeps going instead of white bars. */
+   address bar. Safari uses one colour for both, so it's a deep navy frame. */
 html {
-  background: linear-gradient(to bottom, #168bfd 0 50%, #115d82 50% 100%);
-  background-color: #115d82;
+  background: #1d2633;
 }
 
 body {
