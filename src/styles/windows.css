@@ -605,10 +605,13 @@
 }
 
 /* Inventory window */
+/* Fixed height so switching tabs never resizes the window; the active
+   panel fills whatever the tabs (and the Skills footer) leave. */
 .inventory-window {
   position: relative;
   display: flex;
   flex-direction: column;
+  height: 24rem;
 }
 
 .inventory-categories {
@@ -710,7 +713,9 @@
 /* Skills: one bag of item slots, with a divider per group. Each group fills
    whole rows, so its empty slots sit right before the next divider. */
 .inventory-bag {
-  height: 20rem;
+  flex: 1;
+  min-height: 0;
+  height: auto;
   padding: 0;
   border: 2px solid #8d8a78;
   border-radius: 0;
@@ -881,7 +886,9 @@
 
 /* Projects tab: expandable rows. */
 .project-panel {
-  height: 20rem;
+  flex: 1;
+  min-height: 0;
+  height: auto;
   padding: 6px 8px;
   border: 2px solid #8d8a78;
   border-radius: 0;
@@ -1043,14 +1050,6 @@
 
 /* Phones: 5 columns (matches useIsMobile's breakpoint in InventoryWindow). */
 @media (max-width: 600px) {
-  .inventory-bag {
-    height: 20rem;
-  }
-
-  .project-panel {
-    height: 20rem;
-  }
-
   .project-row__body {
     padding-left: 0.75rem;
   }
