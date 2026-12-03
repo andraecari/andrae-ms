@@ -332,6 +332,7 @@ export default function AdvancementTree({ startScale = 0.85, onExpand }: Advance
   };
 
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    lastPointer.current = e.pointerType;
     if (e.pointerType === "mouse" && e.button !== 0) return;
     if ((e.target as HTMLElement).closest(".adv-zoom")) return;
     suppressClick.current = false;
@@ -417,6 +418,19 @@ export default function AdvancementTree({ startScale = 0.85, onExpand }: Advance
   }, []);
 
   const suppressClick = useRef(false);
+  const lastPointer = useRef("mouse");
+
+  // A press anywhere outside the board closes a pinned tooltip.
+  useEffect(() => {
+    const onDown = (e: PointerEvent) => {
+      const board = viewportRef.current;
+      if (board && e.target instanceof Node && board.contains(e.target)) return;
+      setPinned(null);
+      setHovered(null);
+    };
+    window.addEventListener("pointerdown", onDown, true);
+    return () => window.removeEventListener("pointerdown", onDown, true);
+  }, []);
   const onClickCapture = (e: React.MouseEvent) => {
     if (suppressClick.current) {
       suppressClick.current = false;
@@ -542,14 +556,24 @@ export default function AdvancementTree({ startScale = 0.85, onExpand }: Advance
             style={{ left: PAD + n.col * COL, top: PAD + n.row * ROW, width: COL }}
             aria-pressed={pinned === n.id}
             aria-label={`${n.title}. ${n.meta}`}
-            onMouseEnter={() => setHovered(n.id)}
-            onMouseLeave={() => setHovered((h) => (h === n.id ? null : h))}
-            onFocus={() => {
+            // Hover is for a real mouse only. On touch, a tap pins or unpins.
+            onPointerEnter={(e) => {
+              if (e.pointerType === "mouse") setHovered(n.id);
+            }}
+            onPointerLeave={(e) => {
+              if (e.pointerType === "mouse") setHovered((h) => (h === n.id ? null : h));
+            }}
+            onFocus={(e) => {
+              // Keyboard focus only; a tap also focuses, but that's handled by the pin.
+              if (!e.currentTarget.matches(":focus-visible")) return;
               setHovered(n.id);
               revealNode(n);
             }}
             onBlur={() => setHovered((h) => (h === n.id ? null : h))}
-            onClick={() => setPinned((p) => (p === n.id ? null : n.id))}
+            onClick={() => {
+              setPinned((p) => (p === n.id ? null : n.id));
+              if (lastPointer.current !== "mouse") setHovered(null);
+            }}
           >
             <span className="adv-node__tile">
               <img src={n.icon} alt="" className="adv-node__icon" draggable={false} />
