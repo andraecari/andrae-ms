@@ -1025,7 +1025,9 @@
 .project-row__footer {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  /* Baseline keeps "Items used" level with the first row of chips when
+     they wrap onto more lines. */
+  align-items: baseline;
   gap: 0.4rem;
   align-self: stretch;
   padding-top: 0.5rem;
@@ -1036,6 +1038,10 @@
   font-family: var(--font-game);
   font-size: 0.95rem;
   color: #a07000;
+}
+
+.project-row__github {
+  align-self: center;
 }
 
 .project-row__chips {
