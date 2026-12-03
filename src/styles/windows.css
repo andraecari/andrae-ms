@@ -143,14 +143,8 @@
 .game-window__close:focus-visible,
 .character-tabs__tab:focus,
 .character-tabs__tab:focus-visible,
-.quest-log__news:focus,
-.quest-log__news:focus-visible,
 .inventory-category-button:focus,
 .inventory-category-button:focus-visible,
-.project-detail__cta:focus,
-.project-detail__cta:focus-visible,
-.project-detail__github:focus,
-.project-detail__github:focus-visible,
 .world-map__marker:focus,
 .world-map__marker:focus-visible,
 .destination-panel__close:focus,
@@ -179,14 +173,6 @@
 
   .inventory-panel {
     height: 16rem;
-  }
-
-  .project-detail {
-    grid-template-columns: 1fr;
-  }
-
-  .project-detail__github {
-    justify-self: start;
   }
 
   .world-map__marker {
@@ -432,19 +418,17 @@
   border-bottom: 1px solid #a9a48c;
 }
 
-/* The marker and badge are pixel shapes drawn in 2px steps, like the checkmark
+/* The marker is a pixel shape drawn in 2px steps, like the checkmark
    icons: the element itself is the dark outline, and ::before is the fill,
-   inset by one pixel. clip-path cuts both into a stepped circle or pill. */
-.quest-header__marker,
-.quest-header__badge {
+   inset by one pixel. clip-path cuts both into a stepped circle. */
+.quest-header__marker {
   position: relative;
   isolation: isolate;
   flex-shrink: 0;
   background: #202b38;
 }
 
-.quest-header__marker::before,
-.quest-header__badge::before {
+.quest-header__marker::before {
   content: "";
   position: absolute;
   inset: 2px;
@@ -512,30 +496,6 @@
   text-shadow: 0 2px 0 rgba(42, 55, 64, 0.15);
 }
 
-.quest-header__badge {
-  display: inline-flex;
-  align-items: center;
-  height: 28px;
-  padding: 0 0.75rem;
-  font-family: var(--font-game);
-  font-size: 1.1rem;
-  line-height: 1;
-  color: #fff;
-  clip-path: polygon(8px 0px, calc(100% - 8px) 0px, calc(100% - 8px) 2px, calc(100% - 6px) 2px, calc(100% - 6px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 6px, calc(100% - 2px) 6px, calc(100% - 2px) 8px, calc(100% - 0px) 8px, calc(100% - 0px) calc(100% - 8px), calc(100% - 2px) calc(100% - 8px), calc(100% - 2px) calc(100% - 6px), calc(100% - 4px) calc(100% - 6px), calc(100% - 4px) calc(100% - 4px), calc(100% - 6px) calc(100% - 4px), calc(100% - 6px) calc(100% - 2px), calc(100% - 8px) calc(100% - 2px), calc(100% - 8px) calc(100% - 0px), 8px calc(100% - 0px), 8px calc(100% - 2px), 6px calc(100% - 2px), 6px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 6px), 2px calc(100% - 6px), 2px calc(100% - 8px), 0px calc(100% - 8px), 0px 8px, 2px 8px, 2px 6px, 4px 6px, 4px 4px, 6px 4px, 6px 2px, 8px 2px, 8px 0px);
-  /* Same treatment as the Hackathon Winner badge, in green. */
-  text-shadow:
-    0 1px 0 rgba(8, 70, 15, 0.8),
-    0 0 2px rgba(8, 70, 15, 0.55);
-}
-
-/* Faded fill like the stat bars, with a soft top highlight and bottom shade. */
-.quest-header__badge::before {
-  clip-path: polygon(8px 0px, calc(100% - 8px) 0px, calc(100% - 8px) 2px, calc(100% - 4px) 2px, calc(100% - 4px) 4px, calc(100% - 2px) 4px, calc(100% - 2px) 8px, calc(100% - 0px) 8px, calc(100% - 0px) calc(100% - 8px), calc(100% - 2px) calc(100% - 8px), calc(100% - 2px) calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) calc(100% - 2px), calc(100% - 8px) calc(100% - 2px), calc(100% - 8px) calc(100% - 0px), 8px calc(100% - 0px), 8px calc(100% - 2px), 4px calc(100% - 2px), 4px calc(100% - 4px), 2px calc(100% - 4px), 2px calc(100% - 8px), 0px calc(100% - 8px), 0px 8px, 2px 8px, 2px 4px, 4px 4px, 4px 2px, 8px 2px, 8px 0px);
-  background: linear-gradient(180deg, #91ff78 0%, #42dc35 50%, #16a522 100%);
-  box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.45),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.18);
-}
 
 /* Starts right at the header divider, so the scrollbar begins there too; the
    first row's own padding gives it the same spacing as every other row. */
@@ -627,38 +587,8 @@
 }
 
 .quest-log__news {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
   /* Breathing room between the icon and the list's scrollbar. */
   margin-right: 0.5rem;
-  padding: 4px;
-  background: #e2ddc9;
-  border: 1px solid #a9a48c;
-  border-radius: 6px;
-  cursor: pointer;
-  transition:
-    background-color 0.08s ease,
-    transform 0.08s ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .quest-log__news:hover {
-    background: #ece7d6;
-  }
-}
-
-.quest-log__news:active {
-  transform: translateY(1px);
-  background: #dcd6bf;
-}
-
-.quest-log__news-icon {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  image-rendering: pixelated;
 }
 
 .quest-log__flavor {
@@ -679,7 +609,6 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  --pixel-corners: polygon(4px 0, calc(100% - 4px) 0, calc(100% - 4px) 2px, calc(100% - 2px) 2px, calc(100% - 2px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 2px) calc(100% - 4px), calc(100% - 2px) calc(100% - 2px), calc(100% - 4px) calc(100% - 2px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 2px), 2px calc(100% - 2px), 2px calc(100% - 4px), 0 calc(100% - 4px), 0 4px, 2px 4px, 2px 2px, 4px 2px);
 }
 
 .inventory-categories {
@@ -734,8 +663,7 @@
   --corner-color: #202b38;
 }
 
-.inventory-category-button::after,
-.inventory-footer__count::after {
+.inventory-category-button::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -910,31 +838,6 @@
   margin-top: 0.55rem;
 }
 
-.inventory-footer__count {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.25rem 0.7rem 0.25rem 0.45rem;
-  font-family: var(--font-game);
-  font-size: 1.05rem;
-  color: #fdf6e3;
-  background: #2c3e52;
-  border: 2px solid #202b38;
-  box-shadow:
-    inset 0 2px 0 #4b6584,
-    inset 0 -2px 0 #1b2633;
-  text-shadow: 0 2px 0 #111a24;
-  clip-path: var(--pixel-corners);
-  --corner-color: #202b38;
-}
-
-.inventory-footer__count img {
-  width: 20px;
-  height: 20px;
-  image-rendering: pixelated;
-}
-
 /* Item tooltip, drawn over the window rather than inside the scrolling bag. */
 .item-tooltip {
   position: absolute;
@@ -994,10 +897,182 @@
   color: #d5dde2;
 }
 
+/* Projects tab: expandable rows. */
+.project-panel {
+  height: 24rem;
+  padding: 6px 8px;
+  border: 2px solid #8d8a78;
+  border-radius: 0;
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.08);
+}
+
+.project-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.project-row {
+  background: #fbf9f1;
+  border: 2px solid #c9c4ad;
+  box-shadow: inset 0 2px 0 #fff;
+  --corner-color: #c9c4ad;
+}
+
+.project-row--open {
+  border-color: #8d8a78;
+  --corner-color: #8d8a78;
+}
+
+.project-row__head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 5px 0.75rem 5px 5px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.project-row__head:focus,
+.project-row__head:focus-visible {
+  outline: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-row__head:hover {
+    background: #fff7d1;
+  }
+}
+
+.project-row__head:focus-visible {
+  background: #fff7d1;
+}
+
+.project-row__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  background: linear-gradient(180deg, #eef0e8 0%, #dfe1d6 100%);
+  border: 2px solid #8d8a78;
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.8),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.12);
+}
+
+.project-row__icon img {
+  width: 76%;
+  height: 76%;
+  image-rendering: pixelated;
+}
+
+.project-row__titles {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.project-row__name {
+  font-family: var(--font-game);
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.05;
+  color: #202b33;
+}
+
+.project-row__subtitle {
+  font-family: var(--font-game);
+  font-size: 0.95rem;
+  line-height: 1.15;
+  color: #6b7479;
+}
+
+.project-row__star {
+  font-size: 1.15rem;
+  line-height: 1;
+  color: #ffd500;
+  text-shadow:
+    1px 0 0 #8a5a12,
+    -1px 0 0 #8a5a12,
+    0 1px 0 #8a5a12,
+    0 -1px 0 #8a5a12;
+}
+
+.project-row__arrow {
+  font-size: 0.75rem;
+  color: #6b7479;
+}
+
+/* Lines up with the name, past the icon column. */
+.project-row__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.15rem 0.8rem 0.75rem calc(5px + 46px + 0.6rem);
+}
+
+.project-row__description {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #2a3740;
+}
+
+.project-row__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  align-self: stretch;
+  padding-top: 0.5rem;
+  border-top: 2px dashed rgba(42, 55, 64, 0.15);
+}
+
+.project-row__label {
+  font-family: var(--font-game);
+  font-size: 0.95rem;
+  color: #a07000;
+}
+
+.project-row__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  flex: 1;
+  min-width: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
 /* Phones: 5 columns (matches useIsMobile's breakpoint in InventoryWindow). */
 @media (max-width: 600px) {
   .inventory-bag {
     height: 22rem;
+  }
+
+  .project-panel {
+    height: 22rem;
+  }
+
+  .project-row__body {
+    padding-left: 0.75rem;
+  }
+
+  .project-row__label {
+    flex-basis: 100%;
   }
 
   .inventory-bag__grid {
@@ -1007,177 +1082,6 @@
   .skill-item__name {
     font-size: 0.68rem;
   }
-}
-
-.project-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.project-list__item {
-  padding: 0.75rem 0;
-  border-bottom: 1px solid rgba(169, 164, 140, 0.6);
-}
-
-.project-list__item:first-child {
-  padding-top: 0;
-}
-
-.project-list__item:last-child {
-  padding-bottom: 0;
-  border-bottom: none;
-}
-
-.project-detail__name {
-  margin: 0;
-  font-family: var(--font-game);
-  font-weight: 600;
-  font-size: 1.4rem;
-}
-
-.project-detail__title-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem;
-  letter-spacing: 0.04em;
-}
-
-.project-detail__badge {
-  font-family: var(--font-game);
-  font-weight: 600;
-  font-size: 0.9rem;
-  line-height: 1;
-  white-space: nowrap;
-
-  padding: 0.22rem 0.45rem 0.16rem;
-
-  background: linear-gradient(
-    180deg,
-    #ffdd57 0%,
-    #f7bd1c 55%,
-    #dd9805 100%
-  );
-
-  border: 1px solid #8a5a12;
-  border-radius: 4px;
-
-  color: #fff;
-
-  text-shadow:
-    0 1px 0 rgba(90, 55, 0, 0.7),
-    0 0 2px rgba(90, 55, 0, 0.55);
-
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.7),
-    inset 0 -2px 0 rgba(120, 75, 0, 0.25),
-    0 1px 1px rgba(0, 0, 0, 0.25);
-}
-
-.project-detail__subtitle {
-  margin: 0.1rem 0 0;
-  font-family: var(--font-body);
-  font-weight: 500;
-  font-size: 0.85rem;
-  color: #555;
-}
-
-.project-detail__tech {
-  list-style: none;
-  margin: 0.6rem 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-}
-
-.project-detail__tech li {
-  padding: 0.2rem 0.5rem;
-  background: #dcd6bf;
-  border: 1px solid #a9a48c;
-  border-radius: 4px;
-  font-family: var(--font-game);
-  font-size: 0.8rem;
-}
-
-.project-detail__description {
-  margin: 0.5rem 0 0;
-  font-family: var(--font-body);
-  line-height: 1.45;
-}
-
-.project-detail__cta {
-  display: block;
-  margin-top: 0.6rem;
-  padding: 0.5rem 0.9rem;
-  background: linear-gradient(180deg, #3c5a78 0%, #2a3f54 100%);
-  border: 2px solid #182029;
-  border-radius: 6px;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.25),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.3);
-  color: #fdf6e3;
-  font-family: var(--font-game);
-  font-weight: 600;
-  font-size: 1rem;
-  text-align: center;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .project-detail__cta:hover {
-    background: linear-gradient(180deg, #48678a 0%, #33495f 100%);
-  }
-}
-
-.project-detail__cta:active {
-  transform: translateY(1px);
-}
-
-.project-detail {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0.75rem;
-  align-items: center;
-}
-
-.project-detail__main {
-  min-width: 0;
-}
-
-.project-detail__github {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  padding: 4px;
-  background: #e2ddc9;
-  border: 1px solid #a9a48c;
-  border-radius: 6px;
-  cursor: pointer;
-  transition:
-    background-color 0.08s ease,
-    transform 0.08s ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .project-detail__github:hover {
-    background: #ece7d6;
-  }
-}
-
-.project-detail__github:active {
-  transform: translateY(1px);
-  background: #dcd6bf;
-}
-
-.project-detail__github-icon {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  image-rendering: pixelated;
 }
 
 /* World map window */

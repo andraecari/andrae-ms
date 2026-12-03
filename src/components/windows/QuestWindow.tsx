@@ -4,6 +4,7 @@ import type { WindowDesktopProps } from "./GameWindow";
 import questsIcon from "../../assets/hud/quests.webp";
 import questCompletedIcon from "../../assets/quests/quest-completed.webp";
 import questInProgressIcon from "../../assets/quests/quest-in-progress.webp";
+import Badge from "../ui/Badge";
 import questNewsIcon from "../../assets/quests/quest-news.webp";
 
 interface QuestWindowProps {
@@ -27,7 +28,7 @@ export default function QuestWindow({ onClose, desktop }: QuestWindowProps) {
           !
         </span>
         <h3 className="quest-header__title">Quest Log</h3>
-        <span className="quest-header__badge">{cleared} cleared</span>
+        <Badge tone="green">{cleared} cleared</Badge>
       </div>
 
       {/* The list scrolls inside a fixed-height area above the flavor line, and
@@ -54,14 +55,14 @@ export default function QuestWindow({ onClose, desktop }: QuestWindowProps) {
                 </span>
                 {entry.newsUrl && (
                   <a
-                    className="quest-log__news"
+                    className="icon-button quest-log__news"
                     href={entry.newsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Read article about ${entry.title}`}
                   >
                     <img
-                      className="quest-log__news-icon"
+                      className="icon-button__icon"
                       src={questNewsIcon}
                       alt=""
                       aria-hidden="true"

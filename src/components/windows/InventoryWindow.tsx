@@ -6,7 +6,8 @@ import type { Skill } from "../../data/skills";
 import { useIsMobile } from "../../hooks/useIsMobile";
 import GameWindow from "./GameWindow";
 import type { WindowDesktopProps } from "./GameWindow";
-import ProjectDetail from "./ProjectDetail";
+import ProjectList from "./ProjectList";
+import Badge from "../ui/Badge";
 import inventoryIcon from "../../assets/hud/inventory.webp";
 import skillsCategoryIcon from "../../assets/inventory/inventory-skills.webp";
 import projectsCategoryIcon from "../../assets/inventory/inventory-projects.webp";
@@ -185,10 +186,9 @@ export default function InventoryWindow({ onClose, desktop }: InventoryWindowPro
             </div>
 
             <div className="inventory-footer">
-              <span className="inventory-footer__count">
-                <img src={inventoryIcon} alt="" aria-hidden="true" />
+              <Badge tone="navy" icon={inventoryIcon}>
                 {skillCount} / {totalSlots} slots
-              </span>
+              </Badge>
             </div>
           </>
         )}
@@ -214,17 +214,7 @@ export default function InventoryWindow({ onClose, desktop }: InventoryWindowPro
           </div>
         )}
 
-        {activeCategory === "projects" && (
-          <div id="inventory-panel-projects" className="inventory-panel">
-            <ul className="project-list">
-              {projects.map((project) => (
-                <li key={project.id} className="project-list__item">
-                  <ProjectDetail project={project} />
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+        {activeCategory === "projects" && <ProjectList />}
       </div>
     </GameWindow>
   );

@@ -1,0 +1,205 @@
+/* Shared pixel UI pieces. Two shapes only:
+   - .badge: a shaded pixel pill (status, awards, counters). Tones change the
+     colour; the outline, fade and shape stay the same everywhere.
+   - .pixel-box: a box with pixel-rounded corners (chips, tabs, counters).
+   Buttons (.icon-button, .action-button) keep plain rounded corners. */
+
+:root {
+  /* 2-step corner cut. ::after on .pixel-box puts the outline pixel back at
+     each inner corner, so the corner reads as rounded, not notched. */
+  --pixel-corners: polygon(4px 0, calc(100% - 4px) 0, calc(100% - 4px) 2px, calc(100% - 2px) 2px, calc(100% - 2px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 2px) calc(100% - 4px), calc(100% - 2px) calc(100% - 2px), calc(100% - 4px) calc(100% - 2px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 2px), 2px calc(100% - 2px), 2px calc(100% - 4px), 0 calc(100% - 4px), 0 4px, 2px 4px, 2px 2px, 4px 2px);
+
+  /* Pill ends drawn as pixel half-circles in 2px steps (outer and 2px-inset). */
+  --pill-28: polygon(8px 0px, calc(100% - 8px) 0px, calc(100% - 8px) 2px, calc(100% - 6px) 2px, calc(100% - 6px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 6px, calc(100% - 2px) 6px, calc(100% - 2px) 8px, calc(100% - 0px) 8px, calc(100% - 0px) calc(100% - 8px), calc(100% - 2px) calc(100% - 8px), calc(100% - 2px) calc(100% - 6px), calc(100% - 4px) calc(100% - 6px), calc(100% - 4px) calc(100% - 4px), calc(100% - 6px) calc(100% - 4px), calc(100% - 6px) calc(100% - 2px), calc(100% - 8px) calc(100% - 2px), calc(100% - 8px) calc(100% - 0px), 8px calc(100% - 0px), 8px calc(100% - 2px), 6px calc(100% - 2px), 6px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 6px), 2px calc(100% - 6px), 2px calc(100% - 8px), 0px calc(100% - 8px), 0px 8px, 2px 8px, 2px 6px, 4px 6px, 4px 4px, 6px 4px, 6px 2px, 8px 2px, 8px 0px);
+  --pill-24: polygon(8px 0px, calc(100% - 8px) 0px, calc(100% - 8px) 2px, calc(100% - 4px) 2px, calc(100% - 4px) 4px, calc(100% - 2px) 4px, calc(100% - 2px) 8px, calc(100% - 0px) 8px, calc(100% - 0px) calc(100% - 8px), calc(100% - 2px) calc(100% - 8px), calc(100% - 2px) calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) calc(100% - 2px), calc(100% - 8px) calc(100% - 2px), calc(100% - 8px) calc(100% - 0px), 8px calc(100% - 0px), 8px calc(100% - 2px), 4px calc(100% - 2px), 4px calc(100% - 4px), 2px calc(100% - 4px), 2px calc(100% - 8px), 0px calc(100% - 8px), 0px 8px, 2px 8px, 2px 4px, 4px 4px, 4px 2px, 8px 2px, 8px 0px);
+  --pill-22: polygon(6px 0px, calc(100% - 6px) 0px, calc(100% - 6px) 2px, calc(100% - 4px) 2px, calc(100% - 4px) 4px, calc(100% - 2px) 4px, calc(100% - 2px) 6px, calc(100% - 0px) 6px, calc(100% - 0px) calc(100% - 6px), calc(100% - 2px) calc(100% - 6px), calc(100% - 2px) calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) calc(100% - 2px), calc(100% - 6px) calc(100% - 2px), calc(100% - 6px) calc(100% - 0px), 6px calc(100% - 0px), 6px calc(100% - 2px), 4px calc(100% - 2px), 4px calc(100% - 4px), 2px calc(100% - 4px), 2px calc(100% - 6px), 0px calc(100% - 6px), 0px 6px, 2px 6px, 2px 4px, 4px 4px, 4px 2px, 6px 2px, 6px 0px);
+  --pill-18: polygon(4px 0px, calc(100% - 4px) 0px, calc(100% - 4px) 2px, calc(100% - 2px) 2px, calc(100% - 2px) 4px, calc(100% - 0px) 4px, calc(100% - 0px) calc(100% - 4px), calc(100% - 2px) calc(100% - 4px), calc(100% - 2px) calc(100% - 2px), calc(100% - 4px) calc(100% - 2px), calc(100% - 4px) calc(100% - 0px), 4px calc(100% - 0px), 4px calc(100% - 2px), 2px calc(100% - 2px), 2px calc(100% - 4px), 0px calc(100% - 4px), 0px 4px, 2px 4px, 2px 2px, 4px 2px, 4px 0px);
+}
+
+/* ---------- Badge ---------- */
+
+/* The element is the dark outline; ::before is the faded fill, 2px inside. */
+.badge {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 0.35rem;
+  height: 28px;
+  padding: 0 0.75rem;
+  font-family: var(--font-game);
+  font-size: 1.1rem;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  color: #fff;
+  background: #202b38;
+  clip-path: var(--pill-28);
+  text-shadow:
+    0 1px 0 var(--badge-shade),
+    0 0 2px var(--badge-shade);
+}
+
+.badge::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  clip-path: var(--pill-24);
+  background: var(--badge-fill);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+}
+
+.badge--sm {
+  height: 22px;
+  padding: 0 0.55rem;
+  font-size: 0.92rem;
+  gap: 0.25rem;
+  clip-path: var(--pill-22);
+}
+
+.badge--sm::before {
+  clip-path: var(--pill-18);
+}
+
+.badge__icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+/* Tones: same fade structure as the character stat bars. */
+.badge--green {
+  --badge-fill: linear-gradient(180deg, #91ff78 0%, #42dc35 50%, #16a522 100%);
+  --badge-shade: rgba(8, 70, 15, 0.8);
+}
+
+.badge--gold {
+  --badge-fill: linear-gradient(180deg, #ffe98a 0%, #ffc928 50%, #dd9805 100%);
+  --badge-shade: rgba(110, 65, 0, 0.85);
+}
+
+.badge--navy {
+  --badge-fill: linear-gradient(180deg, #5b7a9d 0%, #3c5a78 50%, #2c3e52 100%);
+  --badge-shade: rgba(10, 18, 28, 0.9);
+}
+
+/* ---------- Pixel box: chips, tabs ---------- */
+
+.pixel-box {
+  position: relative;
+  clip-path: var(--pixel-corners);
+  --corner-color: #8d8a78;
+}
+
+.pixel-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--corner-color), var(--corner-color)) 0 0 / 2px 2px no-repeat,
+    linear-gradient(var(--corner-color), var(--corner-color)) 100% 0 / 2px 2px no-repeat,
+    linear-gradient(var(--corner-color), var(--corner-color)) 0 100% / 2px 2px no-repeat,
+    linear-gradient(var(--corner-color), var(--corner-color)) 100% 100% / 2px 2px no-repeat;
+}
+
+/* Chip: a neutral tag, e.g. a technology a project uses. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.5rem 0.16rem 0.4rem;
+  font-family: var(--font-game);
+  font-size: 0.95rem;
+  line-height: 1;
+  color: #202b33;
+  background: #e2ddc9;
+  border: 2px solid #b9b49c;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.6);
+  --corner-color: #b9b49c;
+}
+
+.chip__icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+/* Buttons keep plain rounded corners; only their icons are pixel art.
+   Icon button: the square link used for news, GitHub, etc. */
+.icon-button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  padding: 4px;
+  background: #e2ddc9;
+  border: 1px solid #a9a48c;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    background-color 0.08s ease,
+    transform 0.08s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .icon-button:hover {
+    background: #ece7d6;
+  }
+}
+
+.icon-button:active {
+  transform: translateY(1px);
+  background: #dcd6bf;
+}
+
+.icon-button:focus,
+.icon-button:focus-visible {
+  outline: none;
+}
+
+.icon-button__icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+/* Action button: the blue text button (same blue as the window title bar). */
+.action-button {
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  background: linear-gradient(180deg, #3c5a78 0%, #2a3f54 100%);
+  border: 2px solid #182029;
+  border-radius: 6px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.3);
+  color: #fdf6e3;
+  font-family: var(--font-game);
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .action-button:hover {
+    background: linear-gradient(180deg, #48678a 0%, #33495f 100%);
+  }
+}
+
+.action-button:active {
+  transform: translateY(1px);
+}
+
+.action-button:focus,
+.action-button:focus-visible {
+  outline: none;
+}
