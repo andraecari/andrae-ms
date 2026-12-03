@@ -17,6 +17,14 @@ body,
   padding: 0;
 }
 
+/* What iPhones show around the game, by the Dynamic Island and behind the
+   address bar: the scene's own sky at the top and water at the bottom, so it
+   looks like the picture keeps going instead of white bars. */
+html {
+  background: linear-gradient(to bottom, #168bfd 0 50%, #115d82 50% 100%);
+  background-color: #115d82;
+}
+
 body {
   font-family: var(--font-body);
   font-size: 16px;
