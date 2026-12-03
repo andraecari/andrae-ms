@@ -25,6 +25,10 @@
     0 4px 10px rgba(0, 0, 0, 0.4);
 }
 
+.game-window--medium {
+  width: min(34rem, 100%);
+}
+
 .game-window--large {
   width: min(38rem, 100%);
 }
@@ -201,10 +205,6 @@
     height: 28px;
   }
 
-  .character-profile__portrait {
-    width: 84px;
-    height: 84px;
-  }
 
   .stat-list__item {
     grid-template-columns: minmax(84px, auto) 1fr auto;
@@ -216,59 +216,141 @@
 .character-profile {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 0.85rem;
-  align-items: start;
+  gap: 1rem;
+  align-items: center;
 }
 
+/* Same slot as the inventory items. A photo fills it (cover); the sprite
+   sits inside it (contain). */
 .character-profile__portrait {
   display: grid;
   place-items: center;
-  width: 110px;
-  height: 110px;
-  padding: 0.3rem;
-  background: #f0ede0;
-  border: 1px solid #a9a48c;
-  border-radius: 8px;
+  width: 124px;
+  height: 124px;
+  background: linear-gradient(180deg, #eef0e8 0%, #dfe1d6 100%);
+  border: 1px solid #8d8a78;
+  border-radius: 6px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.12),
+    inset 0 2px 3px rgba(0, 0, 0, 0.15);
   overflow: hidden;
 }
 
 .character-profile__sprite {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
+  width: 100%;
+  height: 100%;
+  padding: 0.3rem;
   object-fit: contain;
   object-position: bottom center;
   image-rendering: pixelated;
 }
 
 .character-profile__info {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
 }
 
-.character-profile__name {
-  margin: 0 0 0.15rem;
+.character-profile__kicker {
   font-family: var(--font-game);
-  font-weight: 700;
-  font-size: 1.4rem;
+  font-size: 0.85rem;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a07000;
 }
 
-.character-profile__role,
-.character-profile__location {
-  margin: 0.05rem 0;
+.character-profile__name {
+  margin: 0.2rem 0 0.4rem;
+  font-family: var(--font-game);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.character-profile__sheet {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.1rem 0.75rem;
+  margin: 0;
+}
+
+.character-profile__sheet dt {
+  font-family: var(--font-game);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: #8d8a78;
+}
+
+.character-profile__sheet dd {
+  margin: 0;
   font-family: var(--font-body);
   font-weight: 500;
-  line-height: 1.3;
+  font-size: 0.9rem;
+  line-height: 1.45;
 }
 
 .character-profile__tagline {
-  margin: 0.5rem 0 0;
+  margin: 0.4rem 0 0;
   font-family: var(--font-body);
-  font-weight: 400;
+  font-size: 0.85rem;
   font-style: italic;
   line-height: 1.4;
+  color: #3a4750;
 }
 
+/* Adventure record tiles. */
+.character-records {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0.85rem 0 0;
+  padding: 0;
+}
+
+.character-records__item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 0.4rem;
+  align-items: center;
+  padding: 0.4rem 0.5rem;
+  background: linear-gradient(180deg, #eef0e8 0%, #dfe1d6 100%);
+  border: 1px solid #a9a48c;
+  border-radius: 6px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.character-records__icon {
+  grid-row: span 2;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.character-records__value {
+  font-family: var(--font-game);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: #202b33;
+}
+
+.character-records__label {
+  font-family: var(--font-game);
+  font-size: 0.78rem;
+  line-height: 1.05;
+  color: #6b7479;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Folder tabs in the window's cream theme. The open tab joins the panel
+   and gets the same blue edge as the selected inventory button. */
 .character-tabs {
   margin-top: 0.85rem;
 }
@@ -286,40 +368,59 @@
   font-size: 1.05rem;
   font-weight: 600;
   padding: 0.35rem 0.9rem;
-  background: linear-gradient(180deg, #c2ccd3 0%, #aeb9c1 100%);
-  border: 1px solid #2a3740;
+  background: #e2ddc9;
+  border: 1px solid #a9a48c;
   border-radius: 6px 6px 0 0;
-  color: #202b33;
+  color: #4a5560;
   cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .character-tabs__tab:hover {
-    background: linear-gradient(180deg, #d5dde2 0%, #c2ccd3 100%);
+    background: #ece7d6;
+    color: #202b33;
   }
 }
 
-.character-tabs__tab--active {
+.character-tabs__tab--active,
+.character-tabs__tab--active:hover {
   top: 0;
   margin-bottom: -1px;
   z-index: 1;
   background: #f0ede0;
   border-bottom-color: #f0ede0;
-  color: #2c2a1c;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  color: #202b33;
+  box-shadow: inset 0 2px 0 #5b7a9d;
 }
 
 .character-tabpanel {
   position: relative;
   background: #f0ede0;
-  border: 1px solid #2a3740;
-  border-radius: 0 0 6px 6px;
+  border: 1px solid #a9a48c;
+  border-radius: 0 6px 6px 6px;
   padding: 0.85rem 0.9rem;
   /* Fixed to the taller Stats view so switching tabs never resizes the window. */
-  height: 14rem;
+  height: 12.75rem;
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: #5b7a9d transparent;
+}
+
+/* Phones: after the base rules above so these win. */
+@media (max-width: 600px) {
+  .character-profile {
+    gap: 0.75rem;
+  }
+
+  .character-profile__portrait {
+    width: 92px;
+    height: 92px;
+  }
+
+  .character-records {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .stat-list__label {

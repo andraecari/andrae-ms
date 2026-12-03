@@ -5,6 +5,14 @@ import GameWindow from "./GameWindow";
 import type { WindowDesktopProps } from "./GameWindow";
 import characterIcon from "../../assets/hud/character.webp";
 import andraeIdle from "../../assets/characters/andrae-idle.webp";
+import questsIcon from "../../assets/hud/quests.webp";
+import inventoryIcon from "../../assets/hud/inventory.webp";
+import worldMapIcon from "../../assets/hud/world-map.webp";
+import projectsIcon from "../../assets/inventory/inventory-projects.webp";
+import { experience } from "../../data/experience";
+import { projects } from "../../data/projects";
+import { skillCategories } from "../../data/skills";
+import { destinations } from "../../data/destinations";
 import { playSound } from "../../utils/sound";
 
 interface CharacterWindowProps {
@@ -23,6 +31,22 @@ const stats: CharacterStat[] = [
 ];
 
 type CharacterTab = "about" | "stats";
+
+// Adventure record: counts pulled from the rest of the site, so they stay current.
+const records = [
+  {
+    icon: questsIcon,
+    label: "Quests cleared",
+    value: experience.filter((e) => e.status === "completed").length,
+  },
+  { icon: projectsIcon, label: "Projects", value: projects.length },
+  {
+    icon: inventoryIcon,
+    label: "Skills",
+    value: skillCategories.reduce((sum, g) => sum + g.skills.length, 0),
+  },
+  { icon: worldMapIcon, label: "Places visited", value: destinations.length },
+];
 
 function statTier(value: number) {
   if (value <= 3) return "low";
@@ -63,6 +87,7 @@ export default function CharacterWindow({ onClose, desktop }: CharacterWindowPro
       icon={characterIcon}
       onClose={onClose}
       titleId="character-window-title"
+      size="medium"
       desktop={desktop}
     >
       <div className="character-window">
@@ -76,15 +101,37 @@ export default function CharacterWindow({ onClose, desktop }: CharacterWindowPro
             />
           </div>
           <div className="character-profile__info">
+            <span className="character-profile__kicker">Player</span>
             <h3 className="character-profile__name">Andrae Cari</h3>
-            <p className="character-profile__role">Software Engineer</p>
-            <p className="character-profile__location">Toronto, Canada</p>
+            <dl className="character-profile__sheet">
+              <dt>Class</dt>
+              <dd>Software Engineer</dd>
+              <dt>Guild</dt>
+              <dd>{experience[0].title}</dd>
+              <dt>Home</dt>
+              <dd>Toronto, Canada</dd>
+            </dl>
             <p className="character-profile__tagline">
               &ldquo;Still figuring things out, but that&apos;s the fun
               part.&rdquo;
             </p>
           </div>
         </div>
+
+        <ul className="character-records">
+          {records.map((record) => (
+            <li key={record.label} className="character-records__item">
+              <img
+                className="character-records__icon"
+                src={record.icon}
+                alt=""
+                aria-hidden="true"
+              />
+              <span className="character-records__value">{record.value}</span>
+              <span className="character-records__label">{record.label}</span>
+            </li>
+          ))}
+        </ul>
 
         <div className="character-tabs">
           <div
