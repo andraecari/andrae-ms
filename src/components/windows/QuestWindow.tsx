@@ -14,6 +14,7 @@ interface QuestWindowProps {
 
 export default function QuestWindow({ onClose, desktop }: QuestWindowProps) {
   const cleared = experience.filter((e) => e.status === "completed").length;
+  const active = experience.filter((e) => e.status === "in-progress").length;
 
   return (
     <GameWindow
@@ -28,7 +29,10 @@ export default function QuestWindow({ onClose, desktop }: QuestWindowProps) {
           !
         </span>
         <h3 className="quest-header__title">Quest Log</h3>
-        <Badge tone="green">{cleared} cleared</Badge>
+        <div className="quest-header__badges">
+          {active > 0 && <Badge tone="gold">{active} active</Badge>}
+          <Badge tone="green">{cleared} cleared</Badge>
+        </div>
       </div>
 
       {/* The list scrolls inside a fixed-height area above the flavor line, and

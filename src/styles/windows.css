@@ -510,6 +510,34 @@
 }
 
 /* Quest window */
+.quest-header__badges {
+  display: flex;
+  gap: 0.4rem;
+  margin-left: auto;
+}
+
+.quest-header__title {
+  white-space: nowrap;
+}
+
+/* Phones: small badges so the title keeps its one line. */
+@media (max-width: 600px) {
+  .quest-header__badges {
+    gap: 0.3rem;
+  }
+
+  .quest-header__badges .badge {
+    height: 22px;
+    padding: 0 0.5rem;
+    font-size: 0.92rem;
+    clip-path: var(--pill-22);
+  }
+
+  .quest-header__badges .badge::before {
+    clip-path: var(--pill-18);
+  }
+}
+
 .quest-header {
   display: flex;
   align-items: center;
