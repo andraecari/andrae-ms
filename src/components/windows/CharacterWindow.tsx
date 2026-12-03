@@ -33,17 +33,18 @@ const stats: CharacterStat[] = [
 type CharacterTab = "about" | "stats";
 
 // Adventure record: counts pulled from the rest of the site, so they stay current.
+// Projects and skills are a curated selection, so they read as "at least".
 const records = [
   {
     icon: questsIcon,
     label: "Quests cleared",
     value: experience.filter((e) => e.status === "completed").length,
   },
-  { icon: projectsIcon, label: "Projects", value: projects.length },
+  { icon: projectsIcon, label: "Projects", value: `${projects.length}+` },
   {
     icon: inventoryIcon,
     label: "Skills",
-    value: skillCategories.reduce((sum, g) => sum + g.skills.length, 0),
+    value: `${skillCategories.reduce((sum, g) => sum + g.skills.length, 0)}+`,
   },
   { icon: worldMapIcon, label: "Places visited", value: destinations.length },
 ];
