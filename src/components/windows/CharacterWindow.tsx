@@ -105,9 +105,9 @@ export default function CharacterWindow({ onClose, desktop }: CharacterWindowPro
             <h3 className="character-profile__name">Andrae Cari</h3>
             <dl className="character-profile__sheet">
               <dt>Class</dt>
-              <dd>Software Engineer</dd>
+              <dd>Software Engineer Intern</dd>
               <dt>Guild</dt>
-              <dd>{experience[0].title}</dd>
+              <dd>Shopify</dd>
               <dt>Home</dt>
               <dd>Toronto, Canada</dd>
             </dl>
