@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { KeyboardEvent } from "react";
 import type { CharacterStat } from "../../types/portfolio";
 import AdvancementTree from "./AdvancementTree";
+import SchoolWindow from "./SchoolWindow";
 import GameWindow from "./GameWindow";
 import type { WindowDesktopProps } from "./GameWindow";
 import characterIcon from "../../assets/hud/character.webp";
@@ -79,6 +80,7 @@ const TABS: { id: CharacterTab; label: string }[] = [
 
 export default function CharacterWindow({ onClose, desktop }: CharacterWindowProps) {
   const [activeTab, setActiveTab] = useState<CharacterTab>("about");
+  const [schoolExpanded, setSchoolExpanded] = useState(false);
 
   const selectTab = (tabId: CharacterTab) => {
     playSound("openMenu");
@@ -206,8 +208,17 @@ export default function CharacterWindow({ onClose, desktop }: CharacterWindowPro
               aria-labelledby="character-tab-school"
               className="character-tabpanel character-tabpanel--tree"
             >
-              <AdvancementTree />
+              <AdvancementTree
+                onExpand={() => {
+                  playSound("openMenu");
+                  setSchoolExpanded(true);
+                }}
+              />
             </div>
+          )}
+
+          {schoolExpanded && (
+            <SchoolWindow onClose={() => setSchoolExpanded(false)} />
           )}
 
           {activeTab === "stats" && (

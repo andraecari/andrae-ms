@@ -182,7 +182,14 @@ interface View {
   s: number;
 }
 
-export default function AdvancementTree() {
+interface AdvancementTreeProps {
+  // Zoom the board opens at.
+  startScale?: number;
+  // Shows an expand button that opens the tree bigger.
+  onExpand?: () => void;
+}
+
+export default function AdvancementTree({ startScale = 0.85, onExpand }: AdvancementTreeProps) {
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [view, setView] = useState<View>({ x: 0, y: 0, s: 1 });
@@ -248,10 +255,11 @@ export default function AdvancementTree() {
   useEffect(() => {
     if (!size.w || started.current) return;
     started.current = true;
-    const s = 0.85;
+    const s = startScale;
     const root = byId.tmu;
-    setView(clamp({ s, x: 0, y: size.h / 2 - cy(root) * s }));
-  }, [size, clamp]);
+    // TMU sits just above the middle of the board.
+    setView(clamp({ s, x: 0, y: size.h / 2 - cy(root) * s - 10 }));
+  }, [size, clamp, startScale]);
 
   // Zoom around a point in viewport coordinates.
   const zoomAt = useCallback(
@@ -543,6 +551,16 @@ export default function AdvancementTree() {
       )}
 
       <div className="adv-zoom">
+        {onExpand && (
+          <button
+            type="button"
+            className="adv-zoom__button adv-zoom__button--expand"
+            aria-label="Expand school tree"
+            onClick={onExpand}
+          >
+            <span className="adv-zoom__expand-icon" aria-hidden="true" />
+          </button>
+        )}
         <button type="button" className="adv-zoom__button" aria-label="Zoom in" onClick={() => zoomButton(1.25)}>
           +
         </button>

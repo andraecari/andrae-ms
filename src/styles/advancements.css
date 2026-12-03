@@ -212,6 +212,45 @@
   background: #fff;
 }
 
+/* Four pixel corner brackets: "open bigger". */
+.adv-zoom__expand-icon {
+  width: 12px;
+  height: 12px;
+  --c: #202b33;
+  background:
+    linear-gradient(var(--c), var(--c)) 0 0 / 5px 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) 0 0 / 2px 5px no-repeat,
+    linear-gradient(var(--c), var(--c)) 100% 0 / 5px 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) 100% 0 / 2px 5px no-repeat,
+    linear-gradient(var(--c), var(--c)) 0 100% / 5px 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) 0 100% / 2px 5px no-repeat,
+    linear-gradient(var(--c), var(--c)) 100% 100% / 5px 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) 100% 100% / 2px 5px no-repeat;
+}
+
+.adv-zoom__button--expand {
+  padding: 0;
+  margin-bottom: 2px;
+}
+
+/* Expanded School window, over a dimmed screen. */
+.school-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: rgba(10, 14, 20, 0.45);
+}
+
+.school-popup__board {
+  height: min(30rem, calc(100vh - 14rem));
+}
+
+@media (max-width: 600px) {
+  .school-popup__board {
+    height: calc(100dvh - 12rem);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .adv-board__canvas {
     transition: none;
