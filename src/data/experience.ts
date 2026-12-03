@@ -2,6 +2,13 @@ import type { QuestEntry } from "../types/portfolio";
 
 export const experience: QuestEntry[] = [
   {
+    id: "shopify",
+    status: "in-progress",
+    title: "Shopify",
+    role: "Software Engineer Intern",
+    period: "2026",
+  },
+  {
     id: "axiell",
     status: "completed",
     title: "Axiell",
