@@ -1025,16 +1025,19 @@
 .project-row__footer {
   display: flex;
   flex-wrap: wrap;
-  /* Baseline keeps "Items used" level with the first row of chips when
-     they wrap onto more lines. */
-  align-items: baseline;
+  align-items: flex-start;
   gap: 0.4rem;
   align-self: stretch;
   padding-top: 0.5rem;
   border-top: 2px dashed rgba(42, 55, 64, 0.15);
 }
 
+/* As tall as one row of chips (16px icon + padding + border), so the label
+   sits centred on the first row even when the chips wrap. */
 .project-row__label {
+  display: flex;
+  align-items: center;
+  height: calc(16px + 0.34rem + 4px);
   font-family: var(--font-game);
   font-size: 0.95rem;
   color: #a07000;
