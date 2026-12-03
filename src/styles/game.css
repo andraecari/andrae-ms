@@ -421,7 +421,56 @@
   white-space: nowrap;
 }
 
+/* Unread badge, like an old phone app icon: a pixel-drawn red circle shaded
+   like the world map markers, at the button's top-right corner. It pops in,
+   then hops now and then to catch the eye. */
+.hud-button {
+  position: relative;
+}
+
+.hud-badge {
+  position: absolute;
+  top: -11px;
+  right: -11px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  background: url("../assets/hud/notification.svg") center / 100% 100% no-repeat;
+  pointer-events: none;
+  animation:
+    hud-badge-pop 0.32s steps(4, end) both,
+    hud-badge-hop 2.4s ease-in-out 0.6s infinite;
+}
+
+.hud-badge__count {
+  color: #fff;
+  font-family: var(--font-game);
+  font-size: 18px;
+  line-height: 1;
+  text-shadow: 1px 1px 0 #94190f;
+  transform: translateY(-1px);
+}
+
+@keyframes hud-badge-pop {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+@keyframes hud-badge-hop {
+  0%, 60%, 100% { transform: translateY(0); }
+  68% { transform: translateY(-6px); }
+  76% { transform: translateY(0); }
+  82% { transform: translateY(-3px); }
+  88% { transform: translateY(0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .hud-badge {
+    animation: none;
+  }
+
   .hud-button,
   .hud-icon {
     transition: none;
