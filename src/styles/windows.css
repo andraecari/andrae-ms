@@ -339,6 +339,10 @@
   color: #202b33;
 }
 
+.character-records__label--short {
+  display: none;
+}
+
 .character-records__label {
   font-family: var(--font-game);
   font-size: 0.78rem;
@@ -421,35 +425,43 @@
     height: 92px;
   }
 
-  /* All four in one row: icon and number on top, label underneath. */
+  /* All four in one row: a one-word label on top, icon and number under it. */
   .character-records {
     gap: 0.35rem;
   }
 
   .character-records__item {
-    display: flex;
-    flex-wrap: wrap;
+    grid-template-columns: auto auto;
     justify-content: center;
-    align-items: center;
     column-gap: 0.25rem;
-    row-gap: 0.15rem;
-    padding: 0.35rem 0.2rem 0.3rem;
+    row-gap: 0.1rem;
+    padding: 0.3rem 0.2rem 0.35rem;
+  }
+
+  .character-records__label {
+    display: none;
+  }
+
+  .character-records__label--short {
+    display: block;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    /* Same treatment as the "Player" label, in the tiles' gray. */
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
   }
 
   .character-records__icon {
-    grid-row: auto;
+    grid-row: 2;
     width: 18px;
     height: 18px;
   }
 
   .character-records__value {
+    grid-row: 2;
     font-size: 1.1rem;
-  }
-
-  .character-records__label {
-    flex-basis: 100%;
-    font-size: 0.7rem;
-    text-align: center;
   }
 }
 

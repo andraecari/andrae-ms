@@ -38,15 +38,27 @@ const records = [
   {
     icon: questsIcon,
     label: "Quests cleared",
+    short: "Quests",
     value: experience.filter((e) => e.status === "completed").length,
   },
-  { icon: projectsIcon, label: "Projects", value: `${projects.length}+` },
+  {
+    icon: projectsIcon,
+    label: "Projects",
+    short: "Projects",
+    value: `${projects.length}+`,
+  },
   {
     icon: inventoryIcon,
     label: "Skills",
+    short: "Skills",
     value: `${skillCategories.reduce((sum, g) => sum + g.skills.length, 0)}+`,
   },
-  { icon: worldMapIcon, label: "Places visited", value: destinations.length },
+  {
+    icon: worldMapIcon,
+    label: "Places visited",
+    short: "Places",
+    value: destinations.length,
+  },
 ];
 
 function statTier(value: number) {
@@ -129,7 +141,14 @@ export default function CharacterWindow({ onClose, desktop }: CharacterWindowPro
                 aria-hidden="true"
               />
               <span className="character-records__value">{record.value}</span>
+              {/* Full label on desktop; one word on top of the tile on phones. */}
               <span className="character-records__label">{record.label}</span>
+              <span
+                className="character-records__label character-records__label--short"
+                aria-hidden="true"
+              >
+                {record.short}
+              </span>
             </li>
           ))}
         </ul>
