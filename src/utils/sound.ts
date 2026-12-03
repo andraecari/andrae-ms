@@ -80,6 +80,19 @@ function unlock() {
   if (context.state !== "running") void context.resume();
 }
 
+// iPhones mute Web Audio when the ring/silent switch is on. Mark these as
+// playback sounds (Safari 16.4+) so they play on silent too, like before.
+if (typeof navigator !== "undefined") {
+  const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
+  if (session) {
+    try {
+      session.type = "playback";
+    } catch {
+      // Older browsers: nothing to set.
+    }
+  }
+}
+
 if (typeof window !== "undefined" && AudioCtx) {
   const events = ["pointerdown", "touchstart", "touchend", "mousedown", "keydown", "click"] as const;
   const onGesture = () => {

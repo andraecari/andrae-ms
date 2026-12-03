@@ -6,7 +6,7 @@ export const experience: QuestEntry[] = [
     status: "in-progress",
     title: "Shopify",
     role: "Software Engineer Intern",
-    period: "2026",
+    period: "2027",
   },
   {
     id: "axiell",

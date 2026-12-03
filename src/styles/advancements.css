@@ -25,6 +25,7 @@
   top: 0;
   left: 0;
   transform-origin: 0 0;
+  will-change: transform;
   /* Springs back after a drag past the edge, and eases zoom-button steps. */
   transition: transform 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
 }
