@@ -1,5 +1,15 @@
 import type { Project } from "../types/portfolio";
 
+import portfolioIcon from "../assets/projects/portfolio.webp";
+import teamSchedulerIcon from "../assets/projects/teamscheduler.webp";
+import homelabIcon from "../assets/projects/homelab.webp";
+import betGeniusIcon from "../assets/projects/betgenius.webp";
+import toothWiseIcon from "../assets/projects/toothwise.webp";
+import shoporiaIcon from "../assets/projects/shoporia.webp";
+import tradesIcon from "../assets/projects/406trades.webp";
+import studyOppaIcon from "../assets/projects/studyoppa.webp";
+import warIcon from "../assets/projects/war.webp";
+
 export const projects: Project[] = [
   {
     id: "portfolio",
@@ -9,7 +19,7 @@ export const projects: Project[] = [
       "What started as a portfolio somehow turned into a tiny game. Walk around, hang out with Nuri, open menus, check out where I've been, and learn a little about me along the way.",
     technologies: ["React", "TypeScript", "Vite", "CSS"],
     status: "in-progress",
-    icon: "🎮",
+    icon: portfolioIcon,
     githubUrl: "https://github.com/andraecari/andrae-ms",
   },
   {
@@ -20,7 +30,7 @@ export const projects: Project[] = [
       "Give it the people, the roles, and the rules, and let it figure out the rest. TeamScheduler generates musician schedules while juggling things like availability, role requirements, conflicts, and rotation history.",
     technologies: ["React", "Python", "FastAPI", "PostgreSQL", "SQLAlchemy"],
     status: "in-progress",
-    icon: "📅",
+    icon: teamSchedulerIcon,
     githubUrl: undefined,
   },
   {
@@ -31,7 +41,7 @@ export const projects: Project[] = [
       "A bunch of computers, containers, services, and questionable late-night configuration decisions. It's where I host things, break things, fix them, and learn how infrastructure actually works.",
     technologies: ["Docker", "Nginx", "Tailscale", "Linux"],
     status: "in-progress",
-    icon: "🖥️",
+    icon: homelabIcon,
     githubUrl: undefined,
   },
   {
@@ -42,7 +52,7 @@ export const projects: Project[] = [
       "A betting recommendation system that learns from what people bet on and finds similar users to suggest what they might like next. This idea took first place at theScore's AI Hackathon!",
     technologies: ["Python", "TensorFlow", "Figma"],
     status: "completed",
-    icon: "🧠",
+    icon: betGeniusIcon,
     badge: "Hackathon Winner",
     githubUrl: "https://github.com/andraecari/BetGenius",
   },
@@ -54,7 +64,7 @@ export const projects: Project[] = [
       "Patients, employees, appointments, equipment... dental clinics have a lot going on. ToothWise puts all of it into one place so the clinic doesn't have to live inside a mountain of spreadsheets.",
     technologies: ["Python", "SQL", "Oracle", "Tkinter"],
     status: "completed",
-    icon: "🦷",
+    icon: toothWiseIcon,
     githubUrl: "https://github.com/andraecari/ToothWise",
   },
   {
@@ -65,7 +75,7 @@ export const projects: Project[] = [
       "A full online shopping experience with products, carts, checkout, order tracking, and even geolocation to find the closest store. Basically, we decided to build our own little e-commerce world.",
     technologies: ["JavaScript", "AngularJS", "HTML", "CSS", "PHP", "MySQL"],
     status: "completed",
-    icon: "🛍️",
+    icon: shoporiaIcon,
     githubUrl: "https://github.com/andraecari/630-labs/tree/main/Project2",
   },
   {
@@ -76,7 +86,7 @@ export const projects: Project[] = [
       "A paper-trading platform for buying and selling stocks with virtual cash while following real market data. All the fun of pretending you're on Wall Street, with considerably less financial damage.",
     technologies: ["Python", "Flask", "MongoDB", "Alpaca API"],
     status: "completed",
-    icon: "📈",
+    icon: tradesIcon,
     githubUrl: "https://github.com/406-Trades/406-Trades",
   },
   {
@@ -87,7 +97,7 @@ export const projects: Project[] = [
       "A Discord bot packed with Pomodoro timers, flashcards, weekly calendars, and to-do lists for students who need a little help actually getting stuff done. It also won RU Hacks 2022!",
     technologies: ["Python", "discord.py"],
     status: "completed",
-    icon: "📚",
+    icon: studyOppaIcon,
     badge: "Hackathon Winner",
     githubUrl: "https://github.com/andraecari/Study-Oppa",
   },
@@ -99,7 +109,7 @@ export const projects: Project[] = [
       "I wanted to learn Elixir, so instead of reading documentation all day I built the card game War. Shuffle the deck, deal the cards, and let functional programming decide who wins.",
     technologies: ["Elixir", "ExUnit"],
     status: "completed",
-    icon: "🃏",
+    icon: warIcon,
     githubUrl: "https://github.com/andraecari/war-elixir",
   },
 ];

@@ -41,7 +41,7 @@ export interface Project {
   description: string;
   technologies: string[];
   status: ProjectStatus;
-  icon: string;
+  icon: string; // pixel item icon (image URL)
   badge?: string;
   githubUrl?: string;
   liveUrl?: string;
