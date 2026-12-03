@@ -98,7 +98,8 @@ export default function InventoryWindow({ onClose, desktop }: InventoryWindowPro
     const onDown = (e: PointerEvent) => {
       lastPointer.current = e.pointerType;
       if (e.pointerType === "mouse") return;
-      if (e.target instanceof Element && e.target.closest(".skill-item")) return;
+      // Empty slots count as "elsewhere", so tapping one lets go too.
+      if (e.target instanceof Element && e.target.closest(".skill-item:not(.skill-item--empty)")) return;
       setSelected(null);
       setTooltip(null);
     };
