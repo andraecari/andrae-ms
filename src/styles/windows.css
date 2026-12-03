@@ -389,7 +389,10 @@
   margin-bottom: -1px;
   z-index: 1;
   background: #f0ede0;
-  border-bottom-color: #f0ede0;
+  /* No bottom border: a cream one meets the side border at a diagonal and
+     leaves a notch. The extra pixel of padding covers the panel's top line. */
+  border-bottom: 0;
+  padding-bottom: calc(0.35rem + 1px);
   color: #202b33;
   box-shadow: inset 0 1px 0 #5b7a9d;
 }
