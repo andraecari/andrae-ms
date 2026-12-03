@@ -14,6 +14,7 @@ interface QuestWindowProps {
 
 export default function QuestWindow({ onClose, desktop }: QuestWindowProps) {
   const cleared = experience.filter((e) => e.status === "completed").length;
+  const active = experience.filter((e) => e.status === "in-progress").length;
 
   return (
     <GameWindow
@@ -28,7 +29,10 @@ export default function QuestWindow({ onClose, desktop }: QuestWindowProps) {
           !
         </span>
         <h3 className="quest-header__title">Quest Log</h3>
-        <Badge tone="green">{cleared} cleared</Badge>
+        <div className="quest-header__badges">
+          {active > 0 && <Badge tone="gold">{active} active</Badge>}
+          <Badge tone="green">{cleared} cleared</Badge>
+        </div>
       </div>
 
       {/* The list scrolls inside a fixed-height area above the flavor line, and
@@ -38,16 +42,23 @@ export default function QuestWindow({ onClose, desktop }: QuestWindowProps) {
           <ul className="quest-log">
             {experience.map((entry) => (
               <li key={entry.id} className="quest-log__entry">
-                <img
-                  className="quest-log__icon"
-                  src={
-                    entry.status === "completed"
-                      ? questCompletedIcon
-                      : questInProgressIcon
-                  }
-                  alt=""
-                  aria-hidden="true"
-                />
+                <span className="quest-log__icon-wrap" aria-hidden="true">
+                  <img
+                    className="quest-log__icon"
+                    src={
+                      entry.status === "completed"
+                        ? questCompletedIcon
+                        : questInProgressIcon
+                    }
+                    alt=""
+                  />
+                  {entry.status === "in-progress" && (
+                    <>
+                      <span className="quest-log__sparkle" />
+                      <span className="quest-log__sparkle quest-log__sparkle--late" />
+                    </>
+                  )}
+                </span>
                 <span className="quest-log__year">{entry.period}</span>
                 <span className="quest-log__details">
                   <span className="quest-log__title">{entry.title}</span>

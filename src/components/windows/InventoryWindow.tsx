@@ -1,4 +1,4 @@
-import { Fragment, useRef, useState } from "react";
+import { Fragment, useLayoutEffect, useRef, useState } from "react";
 import type { FocusEvent, MouseEvent } from "react";
 import { projects } from "../../data/projects";
 import { skillCategories } from "../../data/skills";
@@ -78,15 +78,24 @@ export default function InventoryWindow({ onClose, desktop }: InventoryWindowPro
     setTooltip({
       skill,
       group,
-      x: Math.min(
-        Math.max(item.left + item.width / 2 - box.left, 105),
-        box.width - 105,
-      ),
+      x: item.left + item.width / 2 - box.left,
       y: above ? item.top - box.top - 4 : item.bottom - box.top + 2,
       above,
     });
   };
   const hideTooltip = () => setTooltip(null);
+
+  // Near the window's sides, slide the tooltip in just far enough to stay
+  // inside, using its real width so short ones sit as close as long ones.
+  const tooltipRef = useRef<HTMLDivElement | null>(null);
+  useLayoutEffect(() => {
+    const root = windowRef.current;
+    const tip = tooltipRef.current;
+    if (!root || !tip || !tooltip) return;
+    const half = tip.offsetWidth / 2 + 1;
+    const x = Math.min(Math.max(tooltip.x, half), root.clientWidth - half);
+    tip.style.left = `${x}px`;
+  }, [tooltip]);
 
   const tooltipMeta = tooltip ? GROUP_META[tooltip.group] : null;
   const tooltipUsedIn = tooltip ? usedIn(tooltip.skill) : [];
@@ -196,6 +205,7 @@ export default function InventoryWindow({ onClose, desktop }: InventoryWindowPro
         {tooltip && tooltipMeta && (
           <div
             className={`item-tooltip${tooltip.above ? " item-tooltip--above" : ""}`}
+            ref={tooltipRef}
             style={{ left: tooltip.x, top: tooltip.y }}
             role="tooltip"
           >

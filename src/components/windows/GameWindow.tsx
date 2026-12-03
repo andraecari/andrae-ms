@@ -17,7 +17,7 @@ interface GameWindowProps {
   onClose: () => void;
   children: ReactNode;
   titleId: string;
-  size?: "default" | "large" | "map" | "compact";
+  size?: "default" | "medium" | "large" | "map" | "compact";
   desktop?: WindowDesktopProps;
 }
 

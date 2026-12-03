@@ -1,6 +1,6 @@
 import type { Project } from "../types/portfolio";
 
-import portfolioIcon from "../assets/projects/portfolio.webp";
+import portfolioIcon from "../assets/hud/character.webp";
 import teamSchedulerIcon from "../assets/projects/teamscheduler.webp";
 import homelabIcon from "../assets/projects/homelab.webp";
 import betGeniusIcon from "../assets/projects/betgenius.webp";
