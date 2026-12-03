@@ -857,48 +857,50 @@
   height: 24rem;
 }
 
+/* Folder tabs, same style as the Character window's About/Stats tabs. */
 .inventory-categories {
+  position: relative;
+  z-index: 1;
   display: flex;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-bottom: 0.6rem;
+  gap: 4px;
 }
 
 .inventory-category-button {
+  position: relative;
+  top: 1px;
   display: flex;
   align-items: center;
   gap: 0.35rem;
   font-family: var(--font-game);
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   font-weight: 600;
-  padding: 0.4rem 0.8rem;
+  padding: 0.35rem 0.9rem;
   background: #e2ddc9;
   border: 1px solid #a9a48c;
-  border-radius: 6px;
-  color: #202b33;
+  border-radius: 6px 6px 0 0;
+  color: #4a5560;
   cursor: pointer;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
-  transition:
-    transform 0.08s ease,
-    background-color 0.08s ease,
-    box-shadow 0.08s ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .inventory-category-button:hover {
     background: #ece7d6;
+    color: #202b33;
   }
 }
 
-.inventory-category-button:active {
-  transform: translateY(1px);
-}
-
-.inventory-category-button--active {
-  background: #dcd6bf;
-  border-color: #5b7a9d;
-  color: #12303f;
-  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.18);
+/* The open tab joins the panel: no bottom border (it would leave a notch at
+   the corners), and it reaches 1px down to cover the panel's top edge. */
+.inventory-category-button--active,
+.inventory-category-button--active:hover {
+  top: 0;
+  margin-bottom: -1px;
+  padding-bottom: calc(0.35rem + 1px);
+  background: #f0ede0;
+  border-bottom: 0;
+  color: #202b33;
+  box-shadow: inset 0 1px 0 #5b7a9d;
 }
 
 .inventory-category-button__icon {
@@ -960,9 +962,9 @@
   min-height: 0;
   height: auto;
   padding: 0;
-  border: 2px solid #8d8a78;
-  border-radius: 0;
-  box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.08);
+  /* Same edge as the Character tab panel, so the folder tabs join it. */
+  border: 1px solid #a9a48c;
+  border-radius: 0 6px 6px 6px;
 }
 
 .inventory-bag__grid {
@@ -1135,9 +1137,8 @@
   min-height: 0;
   height: auto;
   padding: 6px 8px;
-  border: 2px solid #8d8a78;
-  border-radius: 0;
-  box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.08);
+  border: 1px solid #a9a48c;
+  border-radius: 0 6px 6px 6px;
 }
 
 .project-rows {
