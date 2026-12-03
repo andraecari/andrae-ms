@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { KeyboardEvent } from "react";
 import type { CharacterStat } from "../../types/portfolio";
+import AdvancementTree from "./AdvancementTree";
 import GameWindow from "./GameWindow";
 import type { WindowDesktopProps } from "./GameWindow";
 import characterIcon from "../../assets/hud/character.webp";
@@ -30,7 +31,7 @@ const stats: CharacterStat[] = [
   { label: "Fall Damage", value: 2 },
 ];
 
-type CharacterTab = "about" | "stats";
+type CharacterTab = "about" | "stats" | "school";
 
 // Adventure record: counts pulled from the rest of the site, so they stay current.
 // Projects and skills are a curated selection, so they read as "at least".
@@ -72,6 +73,7 @@ function statTier(value: number) {
 
 const TABS: { id: CharacterTab; label: string }[] = [
   { id: "about", label: "About" },
+  { id: "school", label: "School" },
   { id: "stats", label: "Stats" },
 ];
 
@@ -194,6 +196,17 @@ export default function CharacterWindow({ onClose, desktop }: CharacterWindowPro
                 Outside of code, I love travelling, spending time with the 
                 people I care about, and firing up the BBQ for everyone!
               </p>
+            </div>
+          )}
+
+          {activeTab === "school" && (
+            <div
+              role="tabpanel"
+              id="character-panel-school"
+              aria-labelledby="character-tab-school"
+              className="character-tabpanel character-tabpanel--tree"
+            >
+              <AdvancementTree />
             </div>
           )}
 

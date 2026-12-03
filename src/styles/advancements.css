@@ -1,0 +1,229 @@
+/* School tab: a Minecraft-style advancement tree you can drag and zoom. */
+.adv-board {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  background-color: #3a4452;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 8px 8px;
+  border: 2px solid #232a33;
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.35);
+  border-radius: 4px;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+
+.adv-board--dragging {
+  cursor: grabbing;
+}
+
+.adv-board__canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  /* Springs back after a drag past the edge, and eases zoom-button steps. */
+  transition: transform 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.adv-board--dragging .adv-board__canvas {
+  transition: none;
+}
+
+.adv-board__lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.adv-line {
+  fill: none;
+  stroke: #f0ede0;
+  stroke-width: 2;
+  shape-rendering: crispEdges;
+}
+
+.adv-line--outline {
+  stroke: #151a20;
+  stroke-width: 6;
+}
+
+.adv-node {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.adv-node__tile {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(180deg, #f2cf63 0%, #dcae3c 100%);
+  border: 2px solid #4a3407;
+  border-radius: 4px;
+  box-shadow:
+    inset 2px 2px 0 #fff0b0,
+    inset -2px -2px 0 #a97b16;
+  transition: transform 0.08s ease;
+}
+
+.adv-node--root .adv-node__tile {
+  background: linear-gradient(180deg, #8fd16a 0%, #5ea83c 100%);
+  box-shadow:
+    inset 2px 2px 0 #c9f0a8,
+    inset -2px -2px 0 #3d7a25;
+  border-color: #1f3d12;
+}
+
+/* Standout tiles with twinkling cream glints: brown for the degree, purple
+   for President. */
+.adv-node--fancy .adv-node__tile {
+  position: relative;
+}
+
+.adv-node--purple .adv-node__tile {
+  background: linear-gradient(180deg, #a77ae0 0%, #7a4fc0 100%);
+  border-color: #2a1446;
+  box-shadow:
+    inset 2px 2px 0 #d9c2ff,
+    inset -2px -2px 0 #55308f,
+    0 0 0 2px rgba(242, 201, 76, 0.55);
+}
+
+.adv-node--brown .adv-node__tile {
+  background: linear-gradient(180deg, #b9824f 0%, #8e5c33 100%);
+  border-color: #2e1a0b;
+  box-shadow:
+    inset 2px 2px 0 #e2b27f,
+    inset -2px -2px 0 #633d1d,
+    0 0 0 2px rgba(242, 201, 76, 0.55);
+}
+
+.adv-node__sparkle {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 10px;
+  height: 10px;
+  --sparkle: #fff6d6;
+  background:
+    linear-gradient(#fff, #fff) center / 2px 2px no-repeat,
+    linear-gradient(var(--sparkle), var(--sparkle)) center / 2px 100% no-repeat,
+    linear-gradient(var(--sparkle), var(--sparkle)) center / 100% 2px no-repeat;
+  opacity: 0;
+  pointer-events: none;
+  animation: quest-sparkle 2.4s steps(1, end) infinite;
+}
+
+.adv-node__sparkle--late {
+  top: auto;
+  right: auto;
+  bottom: 3px;
+  left: 3px;
+  width: 8px;
+  height: 8px;
+  animation-delay: 1.2s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .adv-node:hover .adv-node__tile {
+    transform: translateY(-1px);
+  }
+}
+
+.adv-node--pinned .adv-node__tile {
+  outline: 2px solid #fff6d6;
+  outline-offset: 1px;
+}
+
+.adv-node:focus,
+.adv-node:focus-visible {
+  outline: none;
+}
+
+.adv-node:focus-visible .adv-node__tile {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
+
+.adv-node__icon {
+  width: 30px;
+  height: 30px;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.adv-node__label {
+  max-width: 100%;
+  padding: 0 4px;
+  color: #f0ede0;
+  font-family: var(--font-game);
+  font-size: 0.95rem;
+  line-height: 1;
+  text-align: center;
+  text-shadow: 1px 1px 0 #151a20;
+}
+
+/* The tooltip reuses the inventory item tooltip, kept inside the board and
+   above the zoom buttons. Its position is set from the tile. */
+.adv-tooltip {
+  z-index: 5;
+  transform: none;
+}
+
+.adv-zoom {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.adv-zoom__button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0 0 2px;
+  background: #f0ede0;
+  border: 2px solid #232a33;
+  border-radius: 5px;
+  box-shadow: inset -2px -2px 0 #c9c4ad;
+  color: #202b33;
+  font-family: var(--font-game);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.adv-zoom__button:hover {
+  background: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adv-board__canvas {
+    transition: none;
+  }
+
+  .adv-node__sparkle {
+    animation: none;
+  }
+}
+
+/* Inside the Character window's School tab. */
+.character-tabpanel--tree {
+  padding: 6px;
+  overflow: hidden;
+}
