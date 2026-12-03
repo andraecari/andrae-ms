@@ -694,15 +694,15 @@
   image-rendering: pixelated;
 }
 
-/* Pixel sparkles that twinkle on the in-progress quest's hourglass. */
+/* Cream pixel glints that twinkle on the in-progress quest's gold coin:
+   a thin cross with a small core and a white centre pixel. */
 .quest-log__sparkle {
   position: absolute;
-  top: -4px;
-  right: -4px;
+  top: 4px;
+  right: 4px;
   width: 12px;
   height: 12px;
-  /* Pixel sparkle: thin gold cross, a small core and a white centre pixel. */
-  --sparkle: #f5a300;
+  --sparkle: #fff6d6;
   background:
     linear-gradient(#fff, #fff) center / 2px 2px no-repeat,
     linear-gradient(var(--sparkle), var(--sparkle)) center / 4px 4px no-repeat,
@@ -715,11 +715,14 @@
 .quest-log__sparkle--late {
   top: auto;
   right: auto;
-  bottom: 2px;
-  left: -2px;
+  bottom: 8px;
+  left: 5px;
   width: 8px;
   height: 8px;
-  --sparkle: #ffbe1a;
+  background:
+    linear-gradient(#fff, #fff) center / 2px 2px no-repeat,
+    linear-gradient(var(--sparkle), var(--sparkle)) center / 2px 100% no-repeat,
+    linear-gradient(var(--sparkle), var(--sparkle)) center / 100% 2px no-repeat;
   animation-delay: 1.2s;
 }
 
