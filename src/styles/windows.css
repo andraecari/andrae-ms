@@ -26,7 +26,7 @@
 }
 
 .game-window--large {
-  width: min(36rem, 100%);
+  width: min(38rem, 100%);
 }
 
 .game-window--map {
@@ -772,10 +772,12 @@
   width: 100%;
   aspect-ratio: 1;
   background: linear-gradient(180deg, #eef0e8 0%, #dfe1d6 100%);
-  border: 2px solid #8d8a78;
+  border: 1px solid #8d8a78;
+  border-radius: 6px;
   box-shadow:
-    inset 2px 2px 0 rgba(255, 255, 255, 0.8),
-    inset -2px -2px 0 rgba(0, 0, 0, 0.12);
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.12),
+    inset 0 2px 3px rgba(0, 0, 0, 0.15);
 }
 
 .skill-item:hover .skill-item__slot,
@@ -792,8 +794,8 @@
 .skill-item--empty .skill-item__slot,
 .skill-item--empty:hover .skill-item__slot {
   background: #e4e0cf;
-  border-color: #b9b49c;
-  box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.07);
+  border-color: #c9c4ad;
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.08);
 }
 
 .skill-item__icon {
@@ -943,10 +945,12 @@
   width: 46px;
   height: 46px;
   background: linear-gradient(180deg, #eef0e8 0%, #dfe1d6 100%);
-  border: 2px solid #8d8a78;
+  border: 1px solid #8d8a78;
+  border-radius: 6px;
   box-shadow:
-    inset 2px 2px 0 rgba(255, 255, 255, 0.8),
-    inset -2px -2px 0 rgba(0, 0, 0, 0.12);
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.12),
+    inset 0 2px 3px rgba(0, 0, 0, 0.15);
 }
 
 .project-row__icon img {
