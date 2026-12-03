@@ -26,7 +26,7 @@
 }
 
 .game-window--large {
-  width: min(40rem, 100%);
+  width: min(36rem, 100%);
 }
 
 .game-window--map {
@@ -619,28 +619,23 @@
 }
 
 .inventory-category-button {
-  position: relative;
   display: flex;
   align-items: center;
   gap: 0.35rem;
   font-family: var(--font-game);
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   font-weight: 600;
   padding: 0.4rem 0.8rem;
   background: #e2ddc9;
-  border: 2px solid #8d8a78;
+  border: 1px solid #a9a48c;
+  border-radius: 6px;
   color: #202b33;
   cursor: pointer;
-  box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.6),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.1);
-  /* Pixel-rounded corners: a 2-step cut, then ::after puts the outline pixel
-     back at each inner corner. */
-  clip-path: var(--pixel-corners);
-  --corner-color: #8d8a78;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
   transition:
     transform 0.08s ease,
-    background-color 0.08s ease;
+    background-color 0.08s ease,
+    box-shadow 0.08s ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -653,31 +648,16 @@
   transform: translateY(1px);
 }
 
-.inventory-category-button--active,
-.inventory-category-button--active:hover {
-  color: #fdf6e3;
-  background: linear-gradient(180deg, #5b7a9d 0%, #3c5a78 100%);
-  border-color: #202b38;
-  text-shadow: 0 1px 0 #202b38;
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3);
-  --corner-color: #202b38;
-}
-
-.inventory-category-button::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(var(--corner-color), var(--corner-color)) 0 0 / 2px 2px no-repeat,
-    linear-gradient(var(--corner-color), var(--corner-color)) 100% 0 / 2px 2px no-repeat,
-    linear-gradient(var(--corner-color), var(--corner-color)) 0 100% / 2px 2px no-repeat,
-    linear-gradient(var(--corner-color), var(--corner-color)) 100% 100% / 2px 2px no-repeat;
+.inventory-category-button--active {
+  background: #dcd6bf;
+  border-color: #5b7a9d;
+  color: #12303f;
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.18);
 }
 
 .inventory-category-button__icon {
-  width: 22px;
-  height: 22px;
+  width: 18px;
+  height: 18px;
   object-fit: contain;
   image-rendering: pixelated;
 }
@@ -730,7 +710,7 @@
 /* Skills: one bag of item slots, with a divider per group. Each group fills
    whole rows, so its empty slots sit right before the next divider. */
 .inventory-bag {
-  height: 24rem;
+  height: 20rem;
   padding: 0;
   border: 2px solid #8d8a78;
   border-radius: 0;
@@ -899,7 +879,7 @@
 
 /* Projects tab: expandable rows. */
 .project-panel {
-  height: 24rem;
+  height: 20rem;
   padding: 6px 8px;
   border: 2px solid #8d8a78;
   border-radius: 0;
@@ -1060,11 +1040,11 @@
 /* Phones: 5 columns (matches useIsMobile's breakpoint in InventoryWindow). */
 @media (max-width: 600px) {
   .inventory-bag {
-    height: 22rem;
+    height: 20rem;
   }
 
   .project-panel {
-    height: 22rem;
+    height: 20rem;
   }
 
   .project-row__body {
