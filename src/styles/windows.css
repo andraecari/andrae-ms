@@ -1023,11 +1023,11 @@
   color: #2a3740;
 }
 
+/* Items and the GitHub button are both centred on the footer's height. */
 .project-row__footer {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 0.4rem;
+  align-items: center;
+  gap: 0.6rem;
   align-self: stretch;
   padding-top: 0.5rem;
   border-top: 2px dashed rgba(42, 55, 64, 0.15);
@@ -1044,8 +1044,14 @@
   color: #a07000;
 }
 
-.project-row__github {
-  align-self: center;
+/* Label and chips together; the label stays level with the first row. */
+.project-row__items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.4rem;
+  flex: 1;
+  min-width: 0;
 }
 
 .project-row__chips {
