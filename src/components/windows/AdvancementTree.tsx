@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { transformOf, usePanZoom } from "../../hooks/usePanZoom";
 import "../../styles/advancements.css";
 import capIcon from "../../assets/advancements/cap.svg";
 import medalIcon from "../../assets/advancements/medal.svg";
@@ -176,15 +176,6 @@ const PATHS = NODES.filter((n) => n.parent).map((n) => {
   return `M${cx(p) + TILE / 2} ${cy(p)} H${midX} V${cy(n)} H${cx(n) - TILE / 2}`;
 });
 
-const transformOf = (v: { x: number; y: number; s: number }) =>
-  `translate3d(${v.x}px, ${v.y}px, 0) scale(${v.s})`;
-
-interface View {
-  x: number;
-  y: number;
-  s: number;
-}
-
 interface AdvancementTreeProps {
   // Zoom the board opens at.
   startScale?: number;
@@ -193,88 +184,20 @@ interface AdvancementTreeProps {
 }
 
 export default function AdvancementTree({ startScale = 0.85, onExpand }: AdvancementTreeProps) {
-  const viewportRef = useRef<HTMLDivElement | null>(null);
-  const [size, setSize] = useState({ w: 0, h: 0 });
-  const [view, setView] = useState<View>({ x: 0, y: 0, s: 1 });
-  const [dragging, setDragging] = useState(false);
-  // While a finger or mouse is dragging, the board moves straight on the page
-  // (no React render per move), once per frame. React takes over on release.
-  const canvasRef = useRef<HTMLDivElement | null>(null);
-  const liveView = useRef<View | null>(null);
-  const frame = useRef(0);
-  const paintLive = () => {
-    if (frame.current) return;
-    frame.current = requestAnimationFrame(() => {
-      frame.current = 0;
-      const v = liveView.current;
-      if (v && canvasRef.current) canvasRef.current.style.transform = transformOf(v);
+  const { viewportRef, canvasRef, size, view, setView, dragging, live, clamp, zoomButton, lastPointer, viewportHandlers } =
+    usePanZoom({
+      width: WIDTH,
+      height: HEIGHT,
+      minZoom: MIN_ZOOM,
+      maxZoom: MAX_ZOOM,
+      edge: EDGE,
+      rubber: RUBBER,
+      ignore: ".adv-zoom",
     });
-  };
   const [hovered, setHovered] = useState<string | null>(null);
   const [pinned, setPinned] = useState<string | null>(null);
 
-  // Allowed offsets for a zoom level. A board smaller than the view is centred.
-  const bounds = useCallback(
-    (s: number) => {
-      const cw = WIDTH * s;
-      const ch = HEIGHT * s;
-      // EDGE keeps a fixed gap past the outermost tiles at any zoom.
-      const minX = Math.min(0, size.w - cw - EDGE);
-      const maxX = cw < size.w ? (size.w - cw) / 2 : EDGE;
-      const minY = Math.min(0, size.h - ch - EDGE);
-      const maxY = ch < size.h ? (size.h - ch) / 2 : EDGE;
-      return {
-        minX: cw < size.w ? maxX : minX,
-        maxX,
-        minY: ch < size.h ? maxY : minY,
-        maxY,
-      };
-    },
-    [size],
-  );
-
-  const clamp = useCallback(
-    (v: View): View => {
-      const b = bounds(v.s);
-      return {
-        s: v.s,
-        x: Math.min(Math.max(v.x, b.minX), b.maxX),
-        y: Math.min(Math.max(v.y, b.minY), b.maxY),
-      };
-    },
-    [bounds],
-  );
-
-  // Past an edge, the board moves only a fraction as far, like pulling a spring.
-  const rubber = useCallback(
-    (v: View): View => {
-      const b = bounds(v.s);
-      const soft = (val: number, lo: number, hi: number) =>
-        val < lo ? lo - (lo - val) * RUBBER : val > hi ? hi + (val - hi) * RUBBER : val;
-      return { s: v.s, x: soft(v.x, b.minX, b.maxX), y: soft(v.y, b.minY, b.maxY) };
-    },
-    [bounds],
-  );
-
-  // After a drag, put React's position back on the board so it springs from
-  // wherever the drag left it.
-  useLayoutEffect(() => {
-    if (!dragging && canvasRef.current) canvasRef.current.style.transform = transformOf(view);
-  }, [dragging, view]);
-
-  useEffect(() => () => cancelAnimationFrame(frame.current), []);
-
-  // Measure the viewport and start with the root in view.
-  useLayoutEffect(() => {
-    const el = viewportRef.current;
-    if (!el) return;
-    const measure = () => setSize({ w: el.clientWidth, h: el.clientHeight });
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
+  // Start with the root in view.
   const started = useRef(false);
   useEffect(() => {
     if (!size.w || started.current) return;
@@ -283,142 +206,7 @@ export default function AdvancementTree({ startScale = 0.85, onExpand }: Advance
     const root = byId.tmu;
     // TMU sits just above the middle of the board.
     setView(clamp({ s, x: 0, y: size.h / 2 - cy(root) * s - 10 }));
-  }, [size, clamp, startScale]);
-
-  // Zoom around a point in viewport coordinates.
-  const zoomAt = useCallback(
-    (factor: number, px: number, py: number) => {
-      setView((v) => {
-        const s = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, v.s * factor));
-        const k = s / v.s;
-        return clamp({ s, x: px - (px - v.x) * k, y: py - (py - v.y) * k });
-      });
-    },
-    [clamp],
-  );
-
-  // Trackpad pinch (ctrl + wheel) zooms; a plain wheel or two-finger swipe pans.
-  useEffect(() => {
-    const el = viewportRef.current;
-    if (!el) return;
-    const onWheel = (e: WheelEvent) => {
-      e.preventDefault();
-      const r = el.getBoundingClientRect();
-      if (e.ctrlKey) {
-        zoomAt(Math.exp(-e.deltaY * 0.01), e.clientX - r.left, e.clientY - r.top);
-      } else {
-        setView((v) => clamp({ ...v, x: v.x - e.deltaX, y: v.y - e.deltaY }));
-      }
-    };
-    el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
-  }, [zoomAt, clamp]);
-
-  // Drag to pan with one pointer, pinch with two.
-  const pointers = useRef(new Map<number, { x: number; y: number }>());
-  const gesture = useRef<{
-    start: View;
-    x: number;
-    y: number;
-    dist: number;
-    moved: boolean;
-  } | null>(null);
-
-  const beginGesture = () => {
-    const pts = [...pointers.current.values()];
-    const mid = pts.reduce((a, p) => ({ x: a.x + p.x / pts.length, y: a.y + p.y / pts.length }), { x: 0, y: 0 });
-    const dist = pts.length > 1 ? Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) : 0;
-    gesture.current = { start: liveView.current ?? view, x: mid.x, y: mid.y, dist, moved: gesture.current?.moved ?? false };
-  };
-
-  const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
-    lastPointer.current = e.pointerType;
-    if (e.pointerType === "mouse" && e.button !== 0) return;
-    if ((e.target as HTMLElement).closest(".adv-zoom")) return;
-    suppressClick.current = false;
-    const r = e.currentTarget.getBoundingClientRect();
-    pointers.current.set(e.pointerId, { x: e.clientX - r.left, y: e.clientY - r.top });
-    beginGesture();
-  };
-
-  const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (!pointers.current.has(e.pointerId) || !gesture.current) return;
-    // A mouse that comes back with no button held was released elsewhere.
-    if (e.pointerType === "mouse" && e.buttons === 0) {
-      finishPointer(e.pointerId, false);
-      return;
-    }
-    const r = e.currentTarget.getBoundingClientRect();
-    pointers.current.set(e.pointerId, { x: e.clientX - r.left, y: e.clientY - r.top });
-    const g = gesture.current;
-    const pts = [...pointers.current.values()];
-    const mid = pts.reduce((a, p) => ({ x: a.x + p.x / pts.length, y: a.y + p.y / pts.length }), { x: 0, y: 0 });
-    const dx = mid.x - g.x;
-    const dy = mid.y - g.y;
-    if (!g.moved && Math.hypot(dx, dy) < 4 && pts.length < 2) return;
-    if (!g.moved) {
-      g.moved = true;
-      setDragging(true);
-      e.currentTarget.setPointerCapture(e.pointerId);
-    }
-    let s = g.start.s;
-    let x = g.start.x;
-    let y = g.start.y;
-    if (pts.length > 1 && g.dist) {
-      const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-      s = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, g.start.s * (dist / g.dist)));
-      const k = s / g.start.s;
-      x = g.x - (g.x - x) * k;
-      y = g.y - (g.y - y) * k;
-    }
-    liveView.current = rubber({ s, x: x + dx, y: y + dy });
-    paintLive();
-  };
-
-  // Ends a pointer's part in the gesture. `inside` is false when the button
-  // was let go outside the board, where no click follows to be swallowed.
-  const finishPointer = (pointerId: number, inside: boolean) => {
-    if (!pointers.current.has(pointerId)) return;
-    pointers.current.delete(pointerId);
-    const moved = gesture.current?.moved;
-    if (pointers.current.size > 0) {
-      beginGesture();
-      return;
-    }
-    gesture.current = null;
-    if (moved) {
-      // Let the click that follows a drag pass without toggling anything.
-      suppressClick.current = inside;
-      const last = liveView.current;
-      liveView.current = null;
-      setDragging(false);
-      setView((v) => clamp(last ?? v));
-    }
-  };
-  const endPointer = (e: ReactPointerEvent<HTMLDivElement>) => finishPointer(e.pointerId, true);
-
-  // A release outside the board (or outside the page) still ends the drag, so
-  // coming back over the board never picks it up again.
-  const finishRef = useRef(finishPointer);
-  useLayoutEffect(() => {
-    finishRef.current = finishPointer;
-  });
-  useEffect(() => {
-    const onUp = (e: PointerEvent) => {
-      const board = viewportRef.current;
-      if (board && e.target instanceof Node && board.contains(e.target)) return;
-      finishRef.current(e.pointerId, false);
-    };
-    window.addEventListener("pointerup", onUp);
-    window.addEventListener("pointercancel", onUp);
-    return () => {
-      window.removeEventListener("pointerup", onUp);
-      window.removeEventListener("pointercancel", onUp);
-    };
-  }, []);
-
-  const suppressClick = useRef(false);
-  const lastPointer = useRef("mouse");
+  }, [size, clamp, startScale, setView]);
 
   // A press anywhere outside the board closes a pinned tooltip.
   useEffect(() => {
@@ -430,14 +218,7 @@ export default function AdvancementTree({ startScale = 0.85, onExpand }: Advance
     };
     window.addEventListener("pointerdown", onDown, true);
     return () => window.removeEventListener("pointerdown", onDown, true);
-  }, []);
-  const onClickCapture = (e: React.MouseEvent) => {
-    if (suppressClick.current) {
-      suppressClick.current = false;
-      e.stopPropagation();
-      e.preventDefault();
-    }
-  };
+  }, [viewportRef]);
 
   const tipId = pinned ?? hovered;
   const tip = tipId ? byId[tipId] : null;
@@ -507,23 +288,11 @@ export default function AdvancementTree({ startScale = 0.85, onExpand }: Advance
     });
   };
 
-  const zoomButton = (factor: number) => zoomAt(factor, size.w / 2, size.h / 2);
-
   return (
     <div
       ref={viewportRef}
-      className={`adv-board${dragging ? " adv-board--dragging" : ""}`}
-      onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      onPointerUp={endPointer}
-      onPointerCancel={endPointer}
-      onClickCapture={onClickCapture}
-      // The board moves by transform only. Undo the browser's own scrolling
-      // (focus or scrollIntoView), which would throw off tile positions.
-      onScroll={(e) => {
-        e.currentTarget.scrollTop = 0;
-        e.currentTarget.scrollLeft = 0;
-      }}
+      className={`adv-board${dragging ? " adv-board--dragging" : ""}${live ? " adv-board--live" : ""}`}
+      {...viewportHandlers}
       onClick={(e) => {
         if (!(e.target as HTMLElement).closest(".adv-node")) setPinned(null);
       }}
