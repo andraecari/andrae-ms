@@ -65,10 +65,8 @@ const records = [
 
 function statTier(value: number) {
   if (value <= 3) return "low";
-  if (value <= 5) return "fair";
   if (value <= 7) return "mid";
   if (value === 8) return "good";
-  if (value === 9) return "great";
   return "max";
 }
 
@@ -228,28 +226,22 @@ export default function CharacterWindow({ onClose, desktop }: CharacterWindowPro
               aria-labelledby="character-tab-stats"
               className="character-tabpanel"
             >
-              <ul className="stat-list">
+              <ul className="stat-cards">
                 {stats.map((stat) => (
-                  <li key={stat.label} className="stat-list__item">
-                    <span className="stat-list__label">{stat.label}</span>
+                  <li key={stat.label} className={`stat-card stat-card--${statTier(stat.value)}`}>
+                    <span className="stat-card__top">
+                      <span className="stat-card__label">{stat.label}</span>
+                      <span className="stat-card__value" aria-hidden="true">
+                        {stat.value}
+                        <span className="stat-card__max">/10</span>
+                      </span>
+                    </span>
                     <span
-                      className={`stat-list__bar stat-list__bar--tier-${statTier(stat.value)}`}
+                      className="stat-card__bar"
                       role="img"
                       aria-label={`${stat.label}: ${stat.value} out of 10`}
                     >
-                      {Array.from({ length: 10 }, (_, index) => (
-                        <span
-                          key={index}
-                          className={`stat-list__segment${
-                            index < stat.value
-                              ? " stat-list__segment--filled"
-                              : ""
-                          }`}
-                        />
-                      ))}
-                    </span>
-                    <span className="stat-list__value" aria-hidden="true">
-                      {stat.value}
+                      <span className="stat-card__fill" style={{ width: `${stat.value * 10}%` }} />
                     </span>
                   </li>
                 ))}
