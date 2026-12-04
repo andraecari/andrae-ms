@@ -1329,39 +1329,85 @@
   }
 }
 
-/* World map window */
-/* Canvas keeps the native world-map.webp aspect ratio at every size so
-   marker percentage coordinates always map to the same visual position. */
+/* World map window: a pixel-art map you can drag and zoom (usePanZoom). The
+   window keeps the old map's shape, and opens on the same view it showed. */
 .world-map {
   position: relative;
   margin: -0.85rem -1rem;
   aspect-ratio: 1491 / 844;
   overflow: hidden;
+  /* The open-ocean blue at the map's edges, seen when a drag pulls past them. */
+  background: #0066c6;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+
+.world-map--dragging {
+  cursor: grabbing;
+}
+
+/* --pz-scale is the zoom; markers divide by it to keep their size on screen.
+   Registered so it eases in step with the map on the zoom buttons. */
+@property --pz-scale {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+.world-map__canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  /* Springs back after a drag past the edge, and eases zoom-button steps. */
+  transition:
+    transform 0.35s cubic-bezier(0.2, 1.4, 0.4, 1),
+    --pz-scale 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.world-map:not(.world-map--ready) .world-map__canvas,
+.world-map--live .world-map__canvas {
+  transition: none;
+  will-change: transform;
 }
 
 .world-map__image {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: center;
   image-rendering: pixelated;
 }
 
 .world-map__marker {
   position: absolute;
-  transform: translate(-50%, -100%);
   width: 26px;
   padding: 0;
   background: none;
   border: none;
   cursor: pointer;
-  transition: transform 0.12s ease;
+  /* The pin's point sits on the spot. The images have empty space below the
+     point, so --tip is where the point is in the image, not its bottom edge.
+     Markers grow a little as the map zooms in, about 1.3x at full zoom and a
+     touch smaller zoomed out, rather than with it, scaling around the point. */
+  --tip-x: 50%; /* map-marker.webp: point at x 123 of 246 */
+  --tip-y: 79.3%; /* and at y 203 of 256 */
+  --zoomed: calc(var(--pz-scale) / var(--pz-home));
+  transform-origin: var(--tip-x) var(--tip-y);
+  transform: translate(calc(-1 * var(--tip-x)), calc(-1 * var(--tip-y)))
+    scale(calc((1 + 0.16 * (var(--zoomed) - 1)) / var(--pz-scale)));
+  transition: translate 0.12s ease;
+}
+
+/* map-marker-selected.webp's point is at x 127 of 246, y 215 of 256. */
+.world-map__marker[aria-pressed="true"] {
+  --tip-x: 51.6%;
+  --tip-y: 84%;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .world-map__marker:hover {
-    transform: translate(-50%, -100%) translateY(-3px);
+    translate: 0 -3px;
   }
 }
 
@@ -1372,13 +1418,16 @@
   image-rendering: pixelated;
 }
 
+/* Top right, clear of the destination panel, which sits along the bottom. */
+.world-map__zoom {
+  top: 6px;
+  bottom: auto;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .world-map__canvas,
   .world-map__marker {
     transition: none;
-  }
-
-  .world-map__marker:hover {
-    transform: translate(-50%, -100%);
   }
 }
 
