@@ -9,6 +9,8 @@ import cscuIcon from "../../assets/advancements/cscu.svg";
 import starIcon from "../../assets/advancements/star.svg";
 import presidentIcon from "../../assets/advancements/star-president.svg";
 import diplomaIcon from "../../assets/advancements/diploma.svg";
+import reportCardIcon from "../../assets/advancements/report-card.svg";
+import volleyballIcon from "../../assets/advancements/volleyball.svg";
 
 // School as a Minecraft-style advancement tree: tiles joined by lines on a
 // board you can drag and zoom. Hover a tile for details, click to pin them.
@@ -38,14 +40,14 @@ const ROLES = [
 
 // Awards USSTM gave the CSCU, won as a team I was part of. Oldest first.
 const UNION_AWARDS = [
-  { label: "Best Events", title: "Excellent Events Award", meta: "USSTM · 2023", text: "Awarded to the CSCU." },
+  { label: "Excellent Events Award", title: "Excellent Events Award", meta: "USSTM · 2023", text: "Awarded to the CSCU." },
   {
-    label: "Most Collaborative",
+    label: "Collaborative Award",
     title: "Collaborative Award",
     meta: "USSTM · 2023",
     text: "Awarded to the CSCU for working with other societies and course unions across the faculty.",
   },
-  { label: "Most Active Group", title: "Most Active Group Award", meta: "USSTM · 2023", text: "Awarded to the CSCU." },
+  { label: "Most Active Group Award", title: "Most Active Group Award", meta: "USSTM · 2023", text: "Awarded to the CSCU." },
   { label: "Innovative Marketing", title: "Innovative Marketing Award", meta: "USSTM · 2024", text: "Awarded to the CSCU." },
 ];
 
@@ -57,13 +59,13 @@ const SCHOOL_AWARDS = [
     text: "Top overall performance in Computer Organization I and II (CPS213, CPS310).",
   },
   {
-    label: "Byrne Memorial",
+    label: "Dr. Byrne Memorial",
     title: "Dr. Philip H. Byrne Memorial Award",
     meta: "Faculty of Science · Jan 2023",
     text: "Highest proficiency in physics theory and lab for a Computer Science student.",
   },
   {
-    label: "Abdel Kerim",
+    label: "Noureldin Abdel Kerim Award",
     title: "Noureldin Abdel Kerim Award",
     meta: "Faculty of Science · Jan 2023",
     text: "Scholarship for a select 2nd-year Computer Science student.",
@@ -133,6 +135,17 @@ const NODES: Node[] = [
     parent: "degree",
   },
   {
+    id: "gpa",
+    col: 3,
+    row: 2,
+    icon: reportCardIcon,
+    label: "4.0 CGPA",
+    title: "CGPA of 4.0",
+    meta: "2026",
+    text: "Cumulative GPA of 4.0.",
+    parent: "distinction",
+  },
+  {
     id: "scholarship",
     col: 1,
     row: 3,
@@ -151,6 +164,17 @@ const NODES: Node[] = [
     ...a,
     parent: i === 0 ? "tmu" : `school${i}`,
   })),
+  {
+    id: "volleyball",
+    col: 1,
+    row: 5,
+    icon: volleyballIcon,
+    label: "Intramural Volleyball",
+    title: "Intramural Volleyball",
+    meta: "TMU Intramurals · Winter 2026",
+    text: "Champions of the Social (rec) league, Co-ed 6s.",
+    parent: "tmu",
+  },
 ];
 
 const COL = 96;

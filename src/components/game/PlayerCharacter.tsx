@@ -42,6 +42,10 @@ type Mode = keyof typeof SEQUENCES;
 
 const PRONE_MODES: ReadonlySet<Mode> = new Set<Mode>(["prone", "crawl"]);
 
+const MOVE_KEYS: ReadonlySet<string> = new Set([
+  "a", "d", "s", "w", "arrowleft", "arrowright", "arrowdown", "arrowup",
+]);
+
 function isTypingTarget(target: EventTarget | null) {
   const element = target as HTMLElement | null;
   if (!element) return false;
@@ -78,9 +82,21 @@ export default function PlayerCharacter() {
   useEffect(() => {
     if (!controlsEnabled) return;
 
+    // Whether focus came from a click or tap (not Tab).
+    let focusFromPointer = false;
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (isTypingTarget(event.target)) return;
       const key = event.key.toLowerCase();
+      if (event.key === "Tab") focusFromPointer = false;
+      // A button you clicked keeps focus, and the first key press makes the
+      // browser show it as keyboard focus, so its highlight would stick while
+      // you walk. Moving lets go of focus a click left behind.
+      if (focusFromPointer && (MOVE_KEYS.has(key) || event.code === "Space")) {
+        focusFromPointer = false;
+        const active = document.activeElement;
+        if (active instanceof HTMLElement && active !== document.body) active.blur();
+      }
       if (key === "a" || key === "arrowleft") {
         event.preventDefault();
         keysRef.current.left = true;
@@ -124,10 +140,16 @@ export default function PlayerCharacter() {
       keysRef.current.down = false;
     };
 
+    const handlePointerDown = () => {
+      focusFromPointer = true;
+    };
+
+    window.addEventListener("pointerdown", handlePointerDown, true);
     window.addEventListener("keydown", handleKeyDown);
     window.addEventListener("keyup", handleKeyUp);
     window.addEventListener("blur", handleBlur);
     return () => {
+      window.removeEventListener("pointerdown", handlePointerDown, true);
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("keyup", handleKeyUp);
       window.removeEventListener("blur", handleBlur);
